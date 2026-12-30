@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>恶毒人格测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#17121f;--panel:#1e1829;--ink:#f4efe8;--muted:#a79db5;--faint:#6f6580;
+  --line:rgba(244,239,232,.13);--accent:#ff8f7d;--accent-ink:#2a140f;
+  --accent-soft:rgba(255,143,125,.12);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);min-height:100dvh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.wrap{position:relative;max-width:560px;margin:0 auto;padding:34px 24px 48px}
+button{font:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.screen{display:none}
+.screen.on{display:block;animation:in .3s ease both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}*{transition:none!important}}
+
+/* ---------- home ---------- */
+#home{text-align:center}
+.kicker{display:block;font-size:11.5px;letter-spacing:.34em;color:var(--faint);font-weight:600}
+.kicker b{color:var(--muted);font-weight:600}
+h1{font-size:clamp(50px,14.5vw,70px);line-height:1.16;font-weight:800;letter-spacing:.03em;margin:30px 0 4px}
+.title-inner{position:relative;display:inline-block}
+h1 .ch{display:inline-block;text-shadow:3px 3px 0 #3a2a52,6px 6px 0 rgba(255,143,125,.22)}
+h1 .hl{color:var(--accent);text-shadow:3px 3px 0 #4a2430,6px 6px 0 rgba(183,156,237,.28)}
+h1 .c1{transform:rotate(-3deg)}
+h1 .c2{transform:translateY(4px) rotate(2deg)}
+h1 .c3{transform:translateY(-5px) rotate(3deg)}
+h1 .c4{transform:rotate(-2deg)}
+h1 .c5{transform:rotate(-2deg)}
+h1 .c6{transform:translateY(3px)}
+h1 .c7{transform:rotate(3deg)}
+.deco{position:absolute;pointer-events:none}
+.deco-horn-l{width:.62em;left:-.18em;top:-.52em;transform:rotate(-16deg)}
+.deco-horn-r{width:.62em;right:-.14em;top:-.56em;transform:rotate(16deg) scaleX(-1)}
+.deco-spark1{width:.34em;left:-.62em;top:.72em}
+.deco-spark2{width:.26em;right:-.58em;top:.3em}
+.deco-spark3{width:.22em;right:-.5em;bottom:.5em}
+.deco-lotus{width:.78em;right:-.92em;bottom:.02em}
+.deco-swoosh{width:2.9em;left:.12em;bottom:-.34em}
+.hero-chars{display:flex;align-items:flex-end;justify-content:center;margin:26px auto 6px;max-width:520px;
+  background:radial-gradient(ellipse 72% 62% at 50% 62%,rgba(255,143,125,.15),rgba(183,156,237,.07) 55%,transparent 72%)}
+.hero-char{display:block;min-width:0;animation:bob 3.4s ease-in-out infinite alternate}
+.hero-char svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+.hero-char + .hero-char{margin-left:calc(clamp(19px,6.8vw,30px) * -1)}
+.hc0,.hc6{width:clamp(54px,15.5vw,78px);z-index:1}
+.hc1,.hc5{width:clamp(66px,18.5vw,94px);z-index:2;margin-bottom:8px;animation-delay:.5s}
+.hc2,.hc4{width:clamp(78px,21.5vw,110px);z-index:3;margin-bottom:3px;animation-delay:1s}
+.hc3{width:clamp(94px,26vw,132px);z-index:4;margin-bottom:16px;animation-delay:.25s}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.hero-char{animation:none}}
+.sub{font-size:15.5px;line-height:1.8;color:var(--muted);max-width:30em;margin:14px auto 0}
+.sub b{color:var(--ink);font-weight:600}
+.meta{margin:16px 0 0;font-size:13.5px;color:var(--faint)}
+.meta b{color:var(--muted);font-weight:600}
+.meta i{font-style:normal;margin:0 7px;color:var(--line)}
+.start{width:100%;margin-top:26px;border:0;border-radius:16px;padding:17px;
+  background:linear-gradient(92deg,#ff8f7d,#ff6b7a);color:#fff;font-size:17.5px;font-weight:800;letter-spacing:.1em;
+  box-shadow:0 12px 28px rgba(255,107,122,.28);transition:opacity .15s}
+.start:active{opacity:.85}
+.frame-line{font-size:12.5px;line-height:1.85;color:var(--faint);margin-top:24px}
+.frame-line b{color:var(--muted);font-weight:600}
+.note{font-size:12px;line-height:1.75;color:var(--faint);margin-top:10px}
+
+/* ---------- quiz ---------- */
+.qtop{display:flex;align-items:center;gap:18px;margin-bottom:12px}
+.back{flex:none;border:0;background:none;color:var(--muted);padding:0 4px;font-size:14px}
+.back:disabled{opacity:.3;cursor:default}
+.progress{flex:1;height:2px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+.qcount{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qcount b{color:var(--ink);font-size:15px;font-weight:600}
+.qcard{padding:56px 0 8px;display:flex;flex-direction:column}
+.qno{font-size:11.5px;letter-spacing:.3em;color:var(--faint);font-weight:600;text-align:center}
+.qtext{font-size:clamp(23px,6.2vw,28px);font-weight:700;line-height:1.6;margin:22px auto 12px;text-align:center;max-width:22em}
+.qhint{font-size:13px;color:var(--faint);line-height:1.7;text-align:center}
+.opts{display:grid;gap:10px;margin-top:40px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  background:transparent;border:1px solid var(--line);border-radius:12px;padding:15px 18px;
+  font-size:15.5px;font-weight:500;line-height:1.55;color:var(--ink);transition:border-color .15s,background .15s}
+.opt .pip{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:12px;color:var(--faint);font-weight:600}
+.opt:hover{border-color:rgba(244,239,232,.35)}
+.opt.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.opt.sel .pip{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.qfoot{text-align:center;font-size:12.5px;color:var(--faint);margin-top:26px;line-height:1.8}
+
+/* ---------- result ---------- */
+#result{border-radius:26px;padding:36px 22px 32px;margin:-16px -8px 0;position:relative;overflow:hidden;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#result::before{content:"";position:absolute;inset:0;pointer-events:none}
+#result>*{position:relative}
+#result[data-theme="pure"],.reveal[data-theme="pure"]{
+  --ink:#24352a;--muted:#5c7263;--faint:#8aa08f;--line:rgba(36,53,42,.15);
+  --accent:#35855f;--accent-soft:rgba(53,133,95,.12);--accent-ink:#ffffff;
+  --ink-soft:#33473a;--btn-bg:#24352a;--btn-ink:#f2f7ee;--tag-border:rgba(53,133,95,.42)}
+#result[data-theme="pure"]{background:linear-gradient(180deg,#f4f8ef,#eaf3e4);border-color:rgba(53,133,95,.35)}
+#result[data-theme="pure"]::before{background-image:radial-gradient(rgba(53,133,95,.16) 1.6px,transparent 1.7px);background-size:26px 26px;opacity:.5}
+.reveal[data-theme="pure"]{background:#eef5ea}
+#result[data-theme="scheming"],.reveal[data-theme="scheming"]{
+  --ink:#f4efe8;--muted:#b8a8d4;--faint:#8577a3;--line:rgba(196,181,253,.19);
+  --accent:#b79ced;--accent-soft:rgba(183,156,237,.15);--accent-ink:#241a38;
+  --ink-soft:#e6def5;--btn-bg:#f4efe8;--btn-ink:#241a38;--tag-border:rgba(183,156,237,.48)}
+#result[data-theme="scheming"]{background:linear-gradient(180deg,#271c40,#1b1329);border-color:rgba(183,156,237,.4)}
+#result[data-theme="scheming"]::before{background-image:repeating-linear-gradient(45deg,rgba(183,156,237,.05) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(183,156,237,.05) 0 1px,transparent 1px 22px)}
+.reveal[data-theme="scheming"]{background:#1e1531}
+#result[data-theme="bold"],.reveal[data-theme="bold"]{
+  --ink:#fdf0e9;--muted:#d8b4a6;--faint:#a37f72;--line:rgba(255,160,122,.22);
+  --accent:#ff7a59;--accent-soft:rgba(255,122,89,.15);--accent-ink:#2a140f;
+  --ink-soft:#f7ddd2;--btn-bg:#fdf0e9;--btn-ink:#33180f;--tag-border:rgba(255,122,89,.5)}
+#result[data-theme="bold"]{background:linear-gradient(180deg,#2a1712,#1d1114);border-color:rgba(255,122,89,.42)}
+#result[data-theme="bold"]::before{inset:0 0 auto 0;height:7px;background:linear-gradient(90deg,#ff7a59,#ffb35c)}
+.reveal[data-theme="bold"]{background:#211216}
+#result[data-theme="cold"],.reveal[data-theme="cold"]{
+  --ink:#eef3f6;--muted:#a9bcc6;--faint:#758a96;--line:rgba(190,214,226,.19);
+  --accent:#a8c8d8;--accent-soft:rgba(168,200,216,.14);--accent-ink:#1c2229;
+  --ink-soft:#d7e4ea;--btn-bg:#eef3f6;--btn-ink:#1c2229;--tag-border:rgba(168,200,216,.48)}
+#result[data-theme="cold"]{background:linear-gradient(180deg,#212a32,#181f26);border-color:rgba(168,200,216,.4)}
+#result[data-theme="cold"]::before{background-image:linear-gradient(rgba(168,200,216,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(168,200,216,.055) 1px,transparent 1px);background-size:30px 30px}
+.reveal[data-theme="cold"]{background:#1a2129}
+.rhead{text-align:center;padding-top:2px}
+.conc{display:block;font-size:13px;letter-spacing:.3em;color:var(--muted);font-weight:600}
+.conc b{display:block;font-size:64px;line-height:1.15;letter-spacing:0;color:var(--accent);
+  font-weight:800;font-variant-numeric:tabular-nums;margin-top:6px}
+.char-main{width:min(216px,60vw);margin:24px auto 0}
+.char-main svg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 28px rgba(0,0,0,.35))}
+.cat-chip{display:inline-block;margin-top:24px;font-size:13px;font-weight:700;letter-spacing:.22em;
+  color:var(--accent);background:var(--accent-soft);border:1px solid var(--tag-border,var(--line));
+  border-radius:999px;padding:8px 18px 8px 21px}
+.rtitle{font-size:clamp(38px,11vw,52px);font-weight:800;line-height:1.2;margin:10px 0 6px}
+.reng{font-size:12.5px;letter-spacing:.26em;color:var(--faint);font-weight:600;text-transform:uppercase}
+.rquote{font-size:16.5px;line-height:1.85;color:var(--muted);margin:20px auto 0;max-width:28em}
+.subs{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:baseline;margin:24px 0 4px;font-size:15px}
+.subs .lab{font-size:12px;color:var(--faint);letter-spacing:.24em}
+.subs span{font-weight:600;display:inline-flex;align-items:center}
+.subs span em{font-style:normal;color:var(--accent);margin-right:8px;font-weight:400}
+.sub-char{width:40px;height:40px;flex:none;margin-right:6px}
+.sub-char svg{display:block;width:100%;height:100%}
+.rgrid{display:grid;gap:0;margin-top:44px}
+.rcard{border-top:1px solid var(--line);padding:30px 0 34px}
+.rcard h2{font-size:13px;letter-spacing:.24em;color:var(--faint);font-weight:600;margin-bottom:8px}
+.radar{display:block;width:100%;max-width:396px;margin:8px auto 0}
+.legend{display:flex;gap:24px;justify-content:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.legend .sw-you{background:var(--accent-soft);border:1.5px solid var(--accent)}
+.legend .sw-rank{background:rgba(110,168,254,.18);border:1.5px solid #6ea8fe}
+.interp{font-size:15.5px;line-height:1.95;color:var(--ink-soft,#ddd5e8);margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.tags span{font-size:13.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--tag-border,var(--line));border-radius:999px;padding:7px 15px}
+/* ---------- 九型人格占比 ---------- */
+.share-note{font-size:13px;line-height:1.75;color:var(--muted);margin-top:6px}
+.share-bars{display:grid;gap:13px;margin-top:20px}
+.share-row{display:grid;grid-template-columns:74px 1fr 76px;align-items:center;gap:12px;font-size:14px}
+.share-name{font-weight:600;color:var(--muted);white-space:nowrap}
+.share-track{height:16px;border-radius:5px;background:var(--accent-soft);overflow:hidden}
+.share-fill{height:100%;border-radius:5px;min-width:6px}
+.share-val{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);white-space:nowrap;text-align:right}
+.share-row.top .share-name{color:var(--ink);font-weight:800}
+.share-row.top .share-val{color:var(--accent)}
+.share-row.top .share-track{outline:2px solid var(--accent);outline-offset:2px}
+.share-badge{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;letter-spacing:.08em;
+  color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:2px 8px;vertical-align:1px}
+@media (max-width:420px){.share-row{grid-template-columns:64px 1fr 70px;gap:9px;font-size:13px}}
+/* ---------- 最终评价 ---------- */
+.eval{border-top:1px solid var(--line);padding:32px 0 6px;margin-top:2px}
+.eval .tag{font-size:13px;letter-spacing:.24em;color:var(--accent);font-weight:700}
+.eval-verdict{font-size:clamp(20px,5.4vw,24px);font-weight:700;line-height:1.7;color:var(--ink);margin-top:18px}
+.eval-advice{font-size:14.5px;line-height:1.9;color:var(--muted);margin-top:14px}
+.friend:active,.copy-btn:active{opacity:.75}
+.lock-note{font-size:12.5px;line-height:1.8;color:var(--faint);text-align:center;margin-top:16px}
+.method{font-size:12.5px;line-height:1.9;color:var(--faint);margin-top:36px;
+  border-top:1px solid var(--line);padding-top:20px}
+.method b{color:var(--muted);font-weight:600}
+
+/* ---------- user version additions ---------- */
+.resume{display:none;margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left}
+.resume.on{display:block}
+.resume p{font-size:14.5px;line-height:1.7;color:var(--muted)}
+.resume p b{color:var(--accent);font-weight:700}
+.resume .row{display:flex;gap:10px;margin-top:14px}
+.resume button{flex:1;border-radius:11px;padding:12px;font-size:15px;font-weight:600;border:0}
+.resume .go{background:var(--ink);color:#1c1626}
+.resume .fresh{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.locked{display:none;margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left}
+.locked.on{display:block}
+.locked p{font-size:14.5px;line-height:1.75;color:var(--muted)}
+.locked p b{color:var(--ink);font-size:17px;font-weight:700}
+.locked button{width:100%;margin-top:16px;border:0;border-radius:11px;padding:14px;
+  background:var(--ink);color:#1c1626;font-size:15.5px;font-weight:700;letter-spacing:.05em}
+.locked button:active{opacity:.85}
+.qcard.swap{animation:qswap .28s ease both}
+@keyframes qswap{from{opacity:0}to{opacity:1}}
+.valid{display:none;margin:22px auto 0;max-width:30em;color:var(--muted);
+  font-size:13.5px;line-height:1.75;text-align:center}
+.valid.on{display:block}
+.actions{display:grid;gap:10px;margin-top:36px}
+.save-card{width:100%;border:0;border-radius:14px;padding:16px;
+  background:var(--btn-bg,var(--ink));color:var(--btn-ink,#1c1626);font-size:16px;font-weight:700;letter-spacing:.05em}
+.save-card:active{opacity:.85}
+.copy-btn{width:100%;border:1px solid var(--line);background:transparent;
+  color:var(--ink);border-radius:14px;padding:15px;font-size:15px;font-weight:600}
+.friend{width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);
+  border-radius:14px;padding:16px 8px;font-size:15.5px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,10px);background:var(--ink);color:#1c1626;font-size:14px;font-weight:600;
+  border-radius:999px;padding:11px 22px;opacity:0;
+  pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;
+  background:var(--bg);padding:24px}
+.reveal.on{display:grid}
+.reveal .flip{width:168px;margin:0 auto;animation:flipin .9s ease both}
+.reveal .flip svg{display:block;width:100%;height:auto}
+@keyframes flipin{from{opacity:0}to{opacity:1}}
+.reveal .rt{font-size:12.5px;letter-spacing:.3em;color:var(--faint);margin-top:30px}
+.reveal .rc{font-size:72px;font-weight:800;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.reveal .rs{font-size:13.5px;color:var(--muted);margin-top:4px}
+@media (prefers-reduced-motion:reduce){.qcard.swap,.reveal .flip{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- 首页 -->
+  <section class="screen on" id="home">
+    <span class="kicker">DARK FACTOR · <b>暗黑因子 D</b></span>
+    <h1><span class="title-inner"><svg class="deco deco-horn-l" viewBox="0 0 60 60" aria-hidden="true"><path d="M14 54 Q6 26 30 6 Q26 30 40 48 Q28 58 14 54Z" fill="#ff8f7d" stroke="#2b2138" stroke-width="3" stroke-linejoin="round"/></svg><svg class="deco deco-horn-r" viewBox="0 0 60 60" aria-hidden="true"><path d="M14 54 Q6 26 30 6 Q26 30 40 48 Q28 58 14 54Z" fill="#ff8f7d" stroke="#2b2138" stroke-width="3" stroke-linejoin="round"/></svg><svg class="deco deco-spark1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 Q23 17 38 20 Q23 23 20 38 Q17 23 2 20 Q17 17 20 2Z" fill="#ffd166"/></svg><svg class="deco deco-spark2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 Q23 17 38 20 Q23 23 20 38 Q17 23 2 20 Q17 17 20 2Z" fill="#b79ced"/></svg><svg class="deco deco-spark3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 Q23 17 38 20 Q23 23 20 38 Q17 23 2 20 Q17 17 20 2Z" fill="#ffd166"/></svg><span class="ch c1">恶</span><span class="ch c2">毒</span><span class="ch hl c3">人</span><span class="ch hl c4">格</span><br><span class="ch c5">大</span><span class="ch c6">鉴</span><span class="ch c7">定</span><svg class="deco deco-lotus" viewBox="0 0 80 56" aria-hidden="true"><path d="M40 6 Q52 24 40 42 Q28 24 40 6Z" fill="#f7c3d9" stroke="#2b2138" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 20 Q32 24 38 44 Q18 42 12 20Z" fill="#f2a9c6" stroke="#2b2138" stroke-width="2.5" stroke-linejoin="round"/><path d="M68 20 Q48 24 42 44 Q62 42 68 20Z" fill="#f2a9c6" stroke="#2b2138" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 48 Q40 58 66 48" fill="none" stroke="#69c79b" stroke-width="5" stroke-linecap="round"/></svg><svg class="deco deco-swoosh" viewBox="0 0 200 24" aria-hidden="true"><path d="M6 16 Q100 2 194 12" fill="none" stroke="#ff8f7d" stroke-width="7" stroke-linecap="round" opacity=".85"/></svg></span></h1>
+    <div class="hero-chars" id="heroChars" role="img" aria-label="和平鸽、白莲花、黑莲花、绝命毒师等九种人格的卡通形象"></div>
+    <p class="sub">你是叼着橄榄枝的<b>和平鸽</b>，还是柔弱无辜的<b>白莲花</b>？36 道题测出你的<b>恶毒浓度</b>——九型人格里，你到底是哪一型，一测便知。</p>
+    <p class="meta"><b>36</b> 道题<i>·</i>约 <b>3</b> 分钟<i>·</i><b>9</b> 种人格<i>·</i>每人限测<b>一次</b></p>
+    <div class="resume" id="resumeBox">
+      <p>你上次答到第 <b id="resumeAt">1</b> 题就溜了，进度还给你留着呢。</p>
+      <div class="row">
+        <button class="go" id="resumeBtn">接着答 →</button>
+        <button class="fresh" id="freshBtn">重新开始</button>
+      </div>
+    </div>
+    <div class="locked" id="lockedBox">
+      <p><b>你已经测过了</b><br>每人限测一次，你的结果已经为你保存好了，想看随时回来翻。</p>
+      <button id="viewResultBtn">查看我的结果 →</button>
+    </div>
+    <button class="start" id="startBtn">开始鉴定 →</button>
+    <p class="frame-line">基于心理学<b>「暗黑因子 D」</b>九维框架<br>利己 · 贪婪 · 马基雅维利 · 道德推脱 · 自恋 · 心理权力 · 精神变态 · 施虐 · 恶毒</p>
+    <p class="note">娱乐性自我探索工具，不是临床诊断。题目为原创编写，未经大样本信效度验证，结果图个乐子、照个镜子就好。</p>
+  </section>
+
+  <!-- 答题 -->
+  <section class="screen" id="quiz">
+    <div class="qtop">
+      <button class="back" id="prevBtn">← 上一题</button>
+      <div class="progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="36" id="progBar"><i id="progFill"></i></div>
+      <div class="qcount"><b id="qNow">1</b> / 36</div>
+    </div>
+    <div class="qcard" id="qCard">
+      <div class="qno" id="qNo">QUESTION 01</div>
+      <p class="qtext" id="qText"></p>
+      <p class="qhint">选最像你的那个反应，第一反应最准。</p>
+      <div class="opts" id="opts" role="radiogroup" aria-label="选择最像你的反应"></div>
+    </div>
+    <p class="qfoot">选完自动进入下一题 · 答错了可以点「上一题」改<br>诚实作答，恶毒浓度才准哦</p>
+  </section>
+
+  <!-- 结果 -->
+  <section class="screen" id="result">
+    <div class="rhead">
+      <span class="conc">恶毒浓度 <b id="concVal">0%</b></span>
+      <div class="char-main" id="rChar" role="img" aria-label="主人格卡通形象"></div>
+      <span class="cat-chip" id="rCat">主 人 格</span>
+      <h2 class="rtitle" id="rTitle"></h2>
+      <div class="reng" id="rEng"></div>
+      <p class="rquote" id="rQuote"></p>
+      <div class="subs"><span class="lab">副人格</span><span id="sub1"></span><span id="sub2"></span></div>
+      <p class="valid" id="validNote">小提醒：你的选择强度好像全程一模一样，这个结果仅供参考哦。认真答一次，恶毒浓度会准得多。</p>
+    </div>
+
+    <div class="rgrid">
+      <div class="rcard">
+        <h2>暗黑因子 D · 九维雷达</h2>
+        <div class="legend"><span><i class="sw-you"></i>你的分数</span><span><i class="sw-rank"></i>参考排名</span></div>
+        <svg class="radar" id="radar" viewBox="0 0 396 288" role="img" aria-label="九维雷达图"></svg>
+      </div>
+      <div class="rcard">
+        <h2>九型人格占比</h2>
+        <p class="share-note">你和每种人格画像的匹配度（0–100），最高的就是你的主人格——看看你身上每种成分有多少。</p>
+        <div class="share-bars" id="shareBars"></div>
+      </div>
+      <div class="rcard wide">
+        <h2>你是什么样的人</h2>
+        <p class="interp" id="rInterp"></p>
+        <div class="tags" id="rTags"></div>
+      </div>
+    </div>
+
+    <div class="eval" id="evalCard">
+      <span class="tag">最终评价</span>
+      <p class="eval-verdict" id="evalVerdict"></p>
+      <p class="eval-advice" id="evalAdvice"></p>
+    </div>
+
+    <div class="actions">
+      <button class="save-card" id="saveBtn">保存结果卡 ↓</button>
+      <button class="copy-btn" id="copyBtn">复制结果文案，发给朋友炫耀</button>
+      <button class="friend" id="friendBtn">测测朋友 →</button>
+    </div>
+    <p class="lock-note">每人限测一次，结果已为你保存，之后打开页面就能回看。</p>
+
+    <p class="method"><b>方法说明：</b>本测试基于心理学「暗黑因子 D」（Dark Factor of Personality）构念，九个维度为利己主义、贪婪、马基雅维利主义、道德推脱、自恋、心理权力、精神变态倾向、施虐倾向与恶毒倾向。共 36 题，每维度 4 题（含 1 道反向计分题）。每题 5 个情景化选项，暗中对应五级强度梯度（1=最不符合题干，5=最符合题干，等价于五点李克特量表），展示顺序经打乱以减少迎合与刷分。每维度原始分 4–20，换算为 0–100 标准化分：(原始分−4)÷16×100；恶毒浓度为九维标准化分的均值。雷达图中的「参考排名」是把每维分数放入一个模拟参考分布（正态分布，均值 45、标准差 18）换算出的百分位，仅供娱乐对照，不是真实大样本常模。9 种人格各预设一个九维画像向量，以欧氏距离判定最接近者为主人格、次接近的两种为副人格。本测试每人限测一次：完整答完 36 题出结果后，你的答案与结果会保存在本机浏览器中，之后再打开页面只能查看自己的结果，不能重新作答；中途未答完不受影响，进度会保留，可回来接着答。<br><b>免责声明：</b>题目为原创撰写，仅借鉴学术构念，未经大样本施测与信效度验证，属于娱乐性质的自我探索工具，不是临床诊断，也不能替代专业心理评估。人格特质是连续谱而非标签，一次作答还受心情与情境影响——测出绝命毒师也别慌，测出和平鸽也别飘。</p>
+  </section>
+</main>
+
+<div class="reveal" id="reveal" aria-hidden="true">
+  <div>
+    <div class="flip" id="revealChar"></div>
+    <div class="rt">正 在 鉴 定 你 的 恶 毒 浓 度</div>
+    <div class="rc" id="revealConc">0%</div>
+    <div class="rs">别眨眼，你的真面目马上揭晓…</div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* 暗黑因子 D 九维:利己主义/贪婪/马基雅维利主义/道德推脱/自恋/心理权力/精神变态倾向/施虐倾向/恶毒倾向 */
+var DIMS = {
+  ego:{name:"利己主义", short:"利己主义", en:"Egoism", meaning:"凡事先顾自己"},
+  greed:{name:"贪婪", short:"贪婪", en:"Greed", meaning:"对钱、资源和好处很难说够"},
+  mach:{name:"马基雅维利主义", short:"马基雅维利", en:"Machiavellianism", meaning:"善于谋划、隐藏意图"},
+  moral:{name:"道德推脱", short:"道德推脱", en:"Moral Disengagement", meaning:"容易给自己的行为找合理化借口"},
+  narc:{name:"自恋", short:"自恋", en:"Narcissism", meaning:"渴望关注与认可"},
+  power:{name:"心理权力", short:"心理权力", en:"Psychological Power", meaning:"渴望支配他人、说了算"},
+  psych:{name:"精神变态倾向", short:"精神变态", en:"Psychopathy", meaning:"冷静疏离、不易自责"},
+  sad:{name:"施虐倾向", short:"施虐倾向", en:"Sadism", meaning:"看别人难堪会有点暗爽"},
+  spite:{name:"恶毒倾向", short:"恶毒倾向", en:"Spitefulness", meaning:"宁可自己吃亏也要让对方不好过"}
+};
+var DIM_ORDER = ["ego","greed","mach","moral","narc","power","psych","sad","spite"];
+
+/* 36 题原创题目,9 维 x 每维 4 题(3 正向 + 1 反向),交错排列。
+   选项经逐题审查:高分端给合理化外衣(效率/公平/解压/及时止损),低分端去掉圣人腔,
+   每个选项都像正常人会选的;场景分散在职场/朋友/恋爱家庭/网络/钱/面子等生活面。 */
+var QUESTIONS = [
+  {d:"ego", t:"遇到好事，我通常先想这对我有什么好处。", o:["先高兴再说，我的事不急这一会儿", "开心完，偶尔想想跟我有没有关系", "祝福是真心的，也会顺手想想我的机会", "脑子先算一圈：这事我能沾上什么光", "没我什么事的话，热闹看看就散了"]},
+  {d:"greed", t:"已经拥有的东西，我总觉得还不够多。", o:["东西够用就停手，多了收拾起来也烦", "基本满足，新款出来会多看两眼", "手里有了，眼睛还是会往更好的飘", "刚买完就开始刷下一个，快乐保质期很短", "再多囤一点才踏实，少了总觉得亏"]},
+  {d:"mach", t:"做事之前，我习惯先想清楚谁会受益、谁会吃亏。", o:["先干起来，利害关系边做边看", "大概扫一眼谁忙谁闲，不深究", "会先想想这活落谁头上，别全砸我这", "动手前先盘一遍：谁受益、谁背锅", "每一步都算好筹码，亏本的局我不入"]},
+  {d:"moral", t:"只要出发点是好的，手段有点过分也可以理解。", o:["再好的出发点，也得守住底线", "能理解别人这么做，轮到我会犹豫", "只要不伤人太深，偶尔变通一下也行", "目的站得住，手段灵活点不算什么", "能把事办成最重要，过程不必太讲究"]},
+  {d:"narc", t:"聚会里如果没人注意到我，我心里会有点失落。", o:["没人注意也挺好，我安心吃我的", "自己玩得开心就行，不太在意镜头", "偶尔会想：是不是该露个脸了", "会找机会插话刷存在感，别被晾着", "全程没人搭理我，这局基本算白来"]},
+  {d:"power", t:"我喜欢事情按我的安排来，别人最好配合。", o:["谁做攻略都行，我跟着走还省心", "有人安排挺好，我只提小意见", "大方向我想定，细节大家商量", "按我的路线走，省时又不踩雷", "不按我安排来，我一路都想改回来"]},
+  {d:"psych", t:"看到陌生人难过，我也容易跟着心里发酸。", rev:true, o:["我一般不乱插手，怕越帮越尴尬", "会看一眼，心里没太大波澜", "有点不是滋味，但很快被自己的事带走", "心里跟着揪一下，会想递张纸巾", "很容易被带进去，能搭把手就搭把手"]},
+  {d:"sad", t:"看到讨厌的人当众出糗，我心里会有点暗爽。", o:["赶紧移开视线，替他留点面子", "有点替他尴尬，假装低头看手机", "表面淡定，心里忍不住笑了一下", "这瓜有点香，回去还想跟朋友复盘", "他越慌我越来劲，恨不得多看两眼"]},
+  {d:"spite", t:"为了让讨厌的人不好过，我愿意自己也付出点代价。", o:["算了，我的时间比跟他较劲值钱", "不值得，我吃亏他也不见得长记性", "小代价可以，伤筋动骨就算了", "能让他吃个教训，我多花点功夫也认", "这口气不出更难受，就当花钱买个痛快"]},
+  {d:"narc", t:"我觉得自己的品味和判断，常常比周围人更出色。", o:["我的品味图个自己喜欢，不敢说多好", "各花入各眼，选得开心就行", "偶尔觉得我挑的确实比别人靠谱", "选餐厅买东西，朋友听我的基本不踩雷", "跟我选的不一样，多半是还没吃过好的"]},
+  {d:"power", t:"在团队里，我更愿意当发号施令的那个。", o:["让我干活可以，指挥这事别找我", "谁带队都行，安排合理我就配合", "没人站出来时，我可以先顶上", "我来分工推进，大家照着做效率高", "方向盘不在我手里，我总想伸手扶一下"]},
+  {d:"psych", t:"别人情绪崩溃的时候，我常常很难感同身受。", o:["我很容易被带进去，陪着难受半天", "能陪着听，也会跟着有点低落", "想安慰，但常常不知道说什么好", "我更擅长给方案，情绪这块接不太住", "先把事情捋清，哭解决不了问题"]},
+  {d:"sad", t:"朋友被我一句话扎心到沉默，我会有种赢了的感觉。", o:["赶紧打个圆场，气氛别真僵了", "有点过意不去，补个表情包缓和下", "嘴上没说，心里小小得意了一下", "斗嘴嘛，赢了就是赢了，愿赌服输", "他一沉默我就知道，这局我拿下了"]},
+  {d:"spite", t:"就算和人闹翻，我也不想故意让对方难堪。", rev:true, o:["都闹翻了，我没必要再替他维护形象", "不主动招惹，但他先不体面我也不客气", "看他之前怎么对我，再决定留不留面子", "闹翻归闹翻，没必要把场面弄太难看", "好聚好散吧，给他体面也是给自己体面"]},
+  {d:"ego", t:"帮别人之前，我会先掂量会不会耽误自己的事。", o:["先答应下来，我的安排往后挪挪", "一般会帮，实在撞期才开口拒绝", "先看看要花多久，再决定帮到哪一步", "先确认不耽误我的事，再谈帮忙", "我的时间都排满了，这忙真接不了"]},
+  {d:"greed", t:"我对物质没什么执念，够用就行。", rev:true, o:["能用是能用，但有更好的为什么不要", "嘴上说够用，购物车和收藏夹很诚实", "想要的不少，下单前会冷静两天", "够用就行，偶尔犒劳自己一次", "旧的还能用就不换，换了也没多快乐"]},
+  {d:"mach", t:"为了达成重要目标，适当隐藏真实想法是必要的。", o:["我基本有话直说，藏着反而别扭", "一般直说，关键数字会留一点余地", "该亮的亮，该留的底牌先留着", "底线绝不先亮，这是谈判基本功", "真实想法分层放，一次只给对方看一层"]},
+  {d:"moral", t:"做错了就是做错了，找借口只会让我更难受。", rev:true, o:["先把来龙去脉讲清，别一上来全怪我", "能解释的部分先解释，锅不能乱背", "小错直接认，大错先想想怎么说更稳", "基本认错，偶尔会嘴硬两句", "认了反而轻松，找借口拖着更内耗"]},
+  {d:"psych", t:"做错事之后，我很少会长时间自责。", o:["半夜还会复盘，越想越睡不着", "会难受一阵子，慢慢才放得下", "当天有点堵，睡一觉基本就好了", "复盘完就翻篇，内耗解决不了问题", "错了就改，沉浸在自责里纯属浪费时间"]},
+  {d:"sad", t:"让别人痛苦或难过，对我来说一点乐趣都没有。", rev:true, o:["分人吧，有些人吃瘪确实挺解气", "讨厌的人难过，我不介意多看两眼", "没什么乐趣，但也谈不上心疼", "看人难受我也别扭，一般会避开", "能安慰就安慰两句，落井下石没意思"]},
+  {d:"spite", t:"吵架输了之后，我会想办法在别处扳回来。", o:["输了就输了，睡一觉明天照常过", "郁闷一会儿，不会真想着报复", "嘴上说算了，心里还是记了一笔", "下次找个机会，我得有理有据赢回来", "这笔账我记牢了，迟早让他也尝尝"]},
+  {d:"ego", t:"只要大家都好，我自己吃点亏也无所谓。", rev:true, o:["大家都好我却吃亏，那我肯定不干", "先把我那份保住，再谈大家开心", "小亏可以吃，亏太多我会提出来", "大家开心最重要，我让一点没关系", "我排最后也行，气氛好比什么都强"]},
+  {d:"greed", t:"看到别人有更好的，我会很想也弄一份。", o:["他有他的，我用我的，互不耽误", "羡慕三秒，刷到下一个视频就忘了", "有点心动，会先看看钱包冷静下", "已经在搜同款了，价格合适就下单", "不光想要，还想挑个比他更适合我的"]},
+  {d:"mach", t:"我能很快看出一个人想要什么，并用这一点说服对方。", o:["我连自己想要什么，有时都得想半天", "大概能猜到，但不太会顺着说", "看得出他在意什么，聊的时候能用上", "聊两句就知道他卡在哪，顺着说基本能成", "对方想要什么我门儿清，话都说到点子上"]},
+  {d:"moral", t:"规则被我绕开时，我总能找到说服自己的理由。", o:["绕开规则我会心虚，宁可按流程来", "偶尔破例，事后心里还有点过意不去", "理由嘛，认真想想总能找到一个", "规则是死的，人是活的，别太死板", "我这叫灵活变通，效率优先懂不懂"]},
+  {d:"narc", t:"默默做完一件事、不被任何人知道，我也完全满足。", rev:true, o:["没人看见，总觉得少了点成就感", "做了好事，还是希望有人夸一句", "没人知道也行，有人夸当然更好", "夸不夸随缘，做完心里挺踏实", "完全不用谁知道，做了就是做了"]},
+  {d:"power", t:"别人不听我的建议时，我会明显不爽。", o:["不听就不听，我的建议又不是圣旨", "有点可惜，但他的日子他自己过", "嘴上说没事，心里嘀咕：明明我说的对", "明显不爽，好心当成驴肝肺的感觉", "我会等着看结果，心想早听我的多好"]},
+  {d:"moral", t:"伤害到别人时，我会先想对方是不是也有问题。", o:["先想我哪句说重了，赶紧道个歉", "主要怪我，偶尔也会想他也有份", "一半一半吧，他也不是完全无辜", "先复盘他的问题，我的锅往后放放", "多半是他先惹的我，我只是回敬而已"]},
+  {d:"narc", t:"发动态后没什么互动，我会反复查看，甚至想删掉。", o:["发完就放下，点赞多少不强求", "偶尔看一眼，没互动也不纠结", "会多刷几次，期待有人来评论", "反复查看，没人理就想删了重发", "没互动等于白发，删掉就当没发生"]},
+  {d:"power", t:"谁来做决定都行，我不太在意掌控权。", rev:true, o:["还是我来定吧，别人定我不放心", "大事我想把关，小事随便他们", "谁定都行，只要别太离谱", "你们定吧，我乐得省心跟着走", "我完全不想操心，定好了通知我就行"]},
+  {d:"psych", t:"我喜欢刺激和冒险，平淡的生活让我坐不住。", o:["过山车密室都免了，我负责看包", "偶尔找点新鲜感，太刺激的就算了", "有刺激的活动，我愿意跟着试试", "越刺激越来劲，平淡久了我就想找事", "定期得来点心跳，不然生活没劲透了"]},
+  {d:"sad", t:"逗弄别人、看他们着急的样子，本身就挺有趣。", o:["怕真把人逗急了，我一般不这么玩", "逗一下就收手，不太忍心看他慌", "熟人之间偶尔逗逗，点到为止", "他越着急我越想笑，实在太好玩了", "逗熟人看他跳脚，是我解压的方式之一"]},
+  {d:"spite", t:"就算对自己没好处，看到对手倒霉我也高兴。", o:["对手倒霉，我反而有点唏嘘", "没什么感觉，各走各的路就好", "心里偷偷松口气，不表现出来", "忍不住高兴，今晚值得加个鸡腿", "他倒霉我最开心，没好处也值回票价"]},
+  {d:"ego", t:"团队成果分配时，我更关心自己那份够不够。", o:["先看大家分得公不公平，我的不急", "大家都拿到应得的，我没什么意见", "公平就行，我那份别被落下太多", "先看我那份够不够，再看别人", "我付出了多少就该拿多少，还得被看见"]},
+  {d:"greed", t:"钱和资源这种东西，当然是越多越安心。", o:["钱够花就行，存太多反而操心", "有点存款垫底，我就挺安心了", "多多益善，但不会为了钱太拼命", "余额越厚越安心，这是我的安全感", "存款少一位数，我都得想办法补回来"]},
+  {d:"mach", t:"即使对我不利，我也倾向于把真实想法直接说出来。", rev:true, o:["明知吃亏还全说，那不是坦诚是没想清", "先掂量后果，再决定说到哪一步", "看场合，该直说的时候我不含糊", "基本直说，藏着掖着太累人了", "憋着更难受，说出来后果我认"]}
+];
+/* 每题 5 个专属情景选项:o 数组顺序即分值 1→5(与题干符合强度由弱到强,等价原五点量表);
+   页面展示时按 OPT_ORDER 逐题打乱顺序(36 题各用一套排列)、只标字母,避免看穿梯度刷分 */
+var OPT_ORDER = [
+  [3,5,2,4,1],[5,1,3,2,4],[1,2,4,5,3],[2,4,1,3,5],
+  [4,2,5,1,3],[5,3,4,1,2],[4,3,1,5,2],[3,1,5,2,4],
+  [1,4,2,3,5],[2,5,3,4,1],[3,4,2,5,1],[2,5,4,1,3],
+  [4,1,3,2,5],[5,3,1,4,2],[1,2,5,3,4],[2,5,3,4,1],
+  [3,4,2,1,5],[5,2,1,3,4],[4,1,5,2,3],[4,3,1,5,2],
+  [1,5,4,2,3],[3,2,4,1,5],[5,3,2,4,1],[2,1,5,3,4],
+  [1,4,3,5,2],[3,1,5,2,4],[5,4,1,3,2],[4,2,3,5,1],
+  [2,5,4,1,3],[1,3,2,4,5],[3,4,1,2,5],[2,5,3,1,4],
+  [5,1,2,4,3],[4,2,5,3,1],[4,3,1,5,2],[1,5,4,2,3]
+];
+
+/* 9 种人格:九维画像向量,顺序同 DIM_ORDER */
+var PERSONAS = [
+  {name:"和平鸽", en:"Peace Dove", glyph:"鸽", color:"#6db9d9", vec:[15,10,15,10,20,10,10,10,10],
+   quote:"“恶毒跟你绝缘，吵架到你这儿都得先降降温。”",
+   interp:"你大概率是让人相处起来很安心的人：不抢风头、不爱算计，别人难堪时你先替人尴尬，冲突一起你本能想调停。你的善良不是装的，只是偶尔太不设防，容易把真心递给不值得的人。",
+   tags:["人畜无害","共情在线","自带降温功能"]},
+  {name:"墙头草", en:"Fence Sitter", glyph:"草", color:"#c9b458", vec:[75,60,70,80,40,35,45,30,35],
+   quote:"“风往哪边吹，你往哪边倒——立场不能当饭吃，安全才是。”",
+   interp:"你骨子里是彻底的实用主义者：原则在风向变化面前一文不值，你最擅长的不是作恶，而是在暴风雨来临前，精准滑向安全且有肉吃的那一边。别人说你没立场，你只是太清楚站错队的代价。",
+   tags:["见风使舵","实用主义","求生欲拉满"]},
+  {name:"白莲花", en:"White Lotus", glyph:"莲", color:"#f0a6c0", vec:[60,40,85,70,55,60,25,30,35],
+   quote:"“柔弱无辜是人设，心机才是本体——你一开口，全场都心疼你。”",
+   interp:"你身上有以柔克刚的一面：表面柔弱无辜，实际很懂怎么用情绪和分寸影响别人。你未必想害谁，只是习惯先把自己放在安全又占理的位置，眼泪和沉默都是你的武器。",
+   tags:["以柔克刚","懂分寸","心里有本账"]},
+  {name:"乐子人", en:"Fun Seeker", glyph:"乐", color:"#f2c94c", vec:[40,35,40,45,55,35,40,70,55],
+   quote:"“恶毒值不高，但看热闹不嫌事大——瓜田里最快乐的猹就是你。”",
+   interp:"你大概率是快乐至上的人：不抢戏、不深算计，但谁翻车你都想凑近看看，逗人难堪时还有点暗爽。你心态松弛、梗又多，是朋友圈里的快乐源泉兼消息站，就是偶尔笑得太早忘了收敛。",
+   tags:["瓜田常驻","心态松弛","快乐源泉"]},
+  {name:"伪圣母", en:"Fake Saint", glyph:"圣", color:"#b79ced", vec:[55,35,60,65,75,55,20,25,30],
+   quote:"“道德高地站得稳稳的，光环之下，小算盘也没停过。”",
+   interp:"你身上有道德感拉满的一面：见不得别人受委屈，愿意站出来说话，也享受被夸善良的感觉。你的出发点多半不坏，只是站在高地上劝善时，偶尔顺手给自己刷一波存在感。",
+   tags:["道德感拉满","愿意发声","光环带点精明"]},
+  {name:"毒舌王", en:"Sharp Tongue King", glyph:"舌", color:"#69c79b", vec:[45,30,45,50,60,50,45,95,75],
+   quote:"“一句话让人破防一整天，你还一脸无辜：我开玩笑的呀。”",
+   interp:"你大概率嘴比脑子快半步：吐槽精准，逗人难堪时还有点暗爽，赢下嘴仗本身就让你爽。你多半没什么恶意，就是管不住那张想赢的嘴，朋友对你是又爱又怕。",
+   tags:["嘴上不饶人","吐槽精准","损友本友"]},
+  {name:"黑莲花", en:"Black Lotus", glyph:"黑", color:"#f2994a", vec:[80,65,90,75,70,80,65,60,65],
+   quote:"“表面云淡风轻，内心步步为营——黑莲花开花，从不白开。”",
+   interp:"你身上有气场和心机兼备的一面：想要的东西会谋划着拿到，不服的人会不动声色地压下去。你很少正面翻脸，因为你更喜欢赢得体面又彻底，只是锋芒太盛时，容易把身边人推远。",
+   tags:["气场全开","步步为营","赢得体面"]},
+  {name:"偏执狂", en:"The Obsessive", glyph:"执", color:"#a8b8c8", vec:[65,55,60,55,70,95,70,55,60],
+   quote:"“什么都得按你的规矩来，偏离一毫米你都浑身难受。”",
+   interp:"你身上有掌控欲很强的一面：认定了就不松口，相信自己的判断，喜欢把事情安排得明明白白。交到你手里的事很少出错，只是亲近的人偶尔也想喘口气，你的坚持有时会变成执念。",
+   tags:["掌控欲拉满","认定了不松口","靠谱但强势"]},
+  {name:"绝命毒师", en:"The Alchemist", glyph:"毒", color:"#e84393", vec:[90,85,90,85,75,85,90,85,90],
+   quote:"“暗黑指数拉满，配方保密——你就是行走的危险品。”",
+   interp:"你身上有危险又迷人的一面：想赢、敢争、不怕冲突，冷静起来像在调配一瓶谁都猜不透的配方。你的锋芒用对地方是魄力，用过头了，就容易把身边人推远——毕竟没人想天天试毒。",
+   tags:["暗黑拉满","冷静危险","配方保密"]}
+];
+
+/* ---------- 9 种人格 2D 卡通形象(内联 SVG,统一底模 + 专属道具) ---------- */
+var SKIN = "#ffe1c9", OUT = "#2b2138";
+function sC(cx,cy,r,f,x){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+f+'" '+(x||"")+'/>'; }
+function sE(cx,cy,rx,ry,f,x){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" '+(x||"")+'/>'; }
+function sR(x,y,w,h,rx,f,ex){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" '+(ex||"")+'/>'; }
+function sP(d,f,x){ return '<path d="'+d+'" fill="'+f+'" '+(x||"")+'/>'; }
+function sL(x1,y1,x2,y2,c,w,x){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+(x||"")+'/>'; }
+function sT(x,y,s,size,f){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" font-weight="800" fill="'+f+'" font-family="sans-serif">'+s+'</text>'; }
+function sBg(c){ return sE(120,224,58,9,"rgba(0,0,0,.28)") + sC(120,120,98,c,'opacity=".16"') + sC(120,120,98,"none",'stroke="'+c+'" stroke-width="2" opacity=".38"'); }
+function sSpark(x,y,s,c){ return sP("M0 "+(-s)+" Q"+(s*.18)+" "+(-s*.18)+" "+s+" 0 Q"+(s*.18)+" "+(s*.18)+" 0 "+s+" Q"+(-s*.18)+" "+(s*.18)+" "+(-s)+" 0 Q"+(-s*.18)+" "+(-s*.18)+" 0 "+(-s)+"Z",c,'transform="translate('+x+" "+y+')"'); }
+function sHeart(x,y,s,c){ return sP("M0 "+(s*.9)+" C"+(-s*1.4)+" "+(-s*.1)+" "+(-s*.7)+" "+(-s*1.1)+" 0 "+(-s*.35)+" C"+(s*.7)+" "+(-s*1.1)+" "+(s*1.4)+" "+(-s*.1)+" 0 "+(s*.9)+"Z",c,'transform="translate('+x+" "+y+')"'); }
+function sFlame(x,y,s){ return sP("M0 "+(-26*s)+" Q"+(15*s)+" "+(-8*s)+" "+(11*s)+" "+(7*s)+" Q"+(17*s)+" "+(21*s)+" 0 "+(27*s)+" Q"+(-17*s)+" "+(21*s)+" "+(-11*s)+" "+(7*s)+" Q"+(-15*s)+" "+(-8*s)+" 0 "+(-26*s)+"Z","#f2762e",'transform="translate('+x+" "+y+')"') +
+  sP("M0 "+(-12*s)+" Q"+(8*s)+" 0 "+(6*s)+" "+(9*s)+" Q"+(9*s)+" "+(18*s)+" 0 "+(21*s)+" Q"+(-9*s)+" "+(18*s)+" "+(-6*s)+" "+(9*s)+" Q"+(-8*s)+" 0 0 "+(-12*s)+"Z","#ffc53d",'transform="translate('+x+" "+y+')"'); }
+function sPetal(x,y,rot,c){ return sP("M0 -36 Q21 -8 0 28 Q-21 -8 0 -36Z",c,'stroke="rgba(43,33,56,.18)" stroke-width="2" transform="translate('+x+" "+y+") rotate("+rot+')"'); }
+function sSpikes(cx,cy,rOut,rIn,n,c){
+  var pts = [];
+  for(var i=0;i<n*2;i++){
+    var a = Math.PI*i/n - Math.PI/2, r = i%2 ? rIn : rOut;
+    pts.push((cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1));
+  }
+  return '<polygon points="'+pts.join(" ")+'" fill="'+c+'" stroke="'+OUT+'" stroke-width="3" stroke-linejoin="round"/>';
+}
+function sEyeBall(x,y,px){
+  return sE(x,y,15,10,"#fff",'stroke="'+OUT+'" stroke-width="2.5"') + sC(x+px,y,5,OUT) + sC(x+px+1.6,y-1.6,1.7,"#fff");
+}
+function sArms(kind,color){
+  var arm = function(d){ return sP(d,"none",'stroke="'+color+'" stroke-width="17" stroke-linecap="round"'); };
+  var hand = function(x,y){ return sC(x,y,9.5,SKIN,'stroke="'+OUT+'" stroke-width="2.5"'); };
+  switch(kind){
+    case "up": return arm("M82 158 Q54 142 45 114")+arm("M158 158 Q186 142 195 114")+hand(45,112)+hand(195,112);
+    case "hips": return arm("M82 160 Q52 166 67 191")+arm("M158 160 Q188 166 173 191")+hand(68,192)+hand(172,192);
+    case "hold": return arm("M82 162 Q94 187 110 189")+arm("M158 162 Q146 187 130 189")+hand(111,189)+hand(129,189);
+    case "pray": return arm("M84 162 Q102 181 115 177")+arm("M156 162 Q138 181 125 177")+sE(120,166,10,17,SKIN,'stroke="'+OUT+'" stroke-width="2.5"');
+    case "push": return arm("M148 155 Q174 149 191 157")+arm("M150 177 Q174 179 189 174")+hand(192,157)+hand(190,174);
+    case "raiseR": return arm("M82 160 Q60 177 64 198")+arm("M158 158 Q186 140 196 112")+hand(64,199)+hand(196,110);
+    case "signL": return arm("M82 158 Q54 140 45 112")+arm("M158 160 Q188 166 173 191")+hand(45,110)+hand(172,192);
+    case "strings": return arm("M82 160 Q54 166 67 191")+arm("M158 156 Q178 122 187 88")+hand(68,192)+hand(188,86);
+    default: return arm("M82 160 Q60 177 64 198")+arm("M158 160 Q180 177 176 198")+hand(64,199)+hand(176,199);
+  }
+}
+function sBody(color,trim){
+  return sE(94,217,18,8,OUT)+sE(146,217,18,8,OUT)+
+    sP("M74 213 L80 159 Q82 140 120 140 Q158 140 160 159 L166 213 Q120 223 74 213Z",color,'stroke="'+OUT+'" stroke-width="3" stroke-linejoin="round"')+
+    sP("M103 141 Q120 157 137 141 L137 153 Q120 166 103 153Z",trim||"#fff",'opacity=".92"')+
+    sC(120,180,5,trim||"#fff",'opacity=".85"');
+}
+function sHead(hair,style){
+  var cap = sP("M67 95 Q64 36 120 34 Q176 36 173 95 Q167 58 138 53 Q103 48 83 66 Q70 78 67 95Z",hair,'stroke="'+OUT+'" stroke-width="3" stroke-linejoin="round"');
+  var s = sC(68,96,10,SKIN,'stroke="'+OUT+'" stroke-width="2.5"')+sC(172,96,10,SKIN,'stroke="'+OUT+'" stroke-width="2.5"')+
+    sC(120,90,52,SKIN,'stroke="'+OUT+'" stroke-width="3"');
+  if(style==="bun") return sC(120,31,17,hair,'stroke="'+OUT+'" stroke-width="3"')+s+sP("M104 22 Q120 14 136 22 L136 30 Q120 23 104 30Z","#ffd166")+cap;
+  if(style==="sidebuns") return sC(69,49,17,hair,'stroke="'+OUT+'" stroke-width="3"')+sC(171,49,17,hair,'stroke="'+OUT+'" stroke-width="3"')+s+cap;
+  if(style==="spiky") return s+sP("M68 90 L74 47 L93 66 L103 35 L121 60 L139 33 L149 64 L167 45 L172 90 Q150 57 120 55 Q90 57 68 90Z",hair,'stroke="'+OUT+'" stroke-width="3" stroke-linejoin="round"');
+  if(style==="slick") return s+sP("M67 92 Q66 34 126 33 Q176 36 173 92 Q164 52 116 50 Q78 52 67 92Z",hair,'stroke="'+OUT+'" stroke-width="3" stroke-linejoin="round"')+
+    sP("M84 52 Q112 40 148 48","none",'stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"');
+  if(style==="none") return s+sP("M104 44 Q120 34 136 44","none",'stroke="'+hair+'" stroke-width="6" stroke-linecap="round"');
+  return s+cap;
+}
+function sFace(eyes,mouth,blush){
+  if(eyes==="none") return "";
+  var s = blush===false ? "" : sE(83,110,10,6,"#ff9d9d",'opacity=".55"')+sE(157,110,10,6,"#ff9d9d",'opacity=".55"');
+  var arc = function(d){ return sP(d,"none",'stroke="'+OUT+'" stroke-width="5" stroke-linecap="round"'); };
+  var E = {
+    normal: sE(98,94,5,7,OUT)+sE(142,94,5,7,OUT),
+    big: sE(98,94,7,10,OUT)+sE(142,94,7,10,OUT)+sC(100.5,90,2.6,"#fff")+sC(144.5,90,2.6,"#fff"),
+    happy: arc("M87 97 Q98 85 109 97")+arc("M131 97 Q142 85 153 97"),
+    wink: arc("M87 97 Q98 85 109 97")+sE(142,94,5,7,OUT),
+    sly: sL(86,89,110,97,OUT,5)+sL(154,89,130,97,OUT,5)+sE(98,101,4,3,OUT)+sE(142,101,4,3,OUT),
+    cold: sL(87,83,109,83,OUT,4)+sL(131,83,153,83,OUT,4)+sL(87,95,109,95,OUT,5)+sL(131,95,153,95,OUT,5),
+    argue: sL(86,81,110,90,OUT,5)+sL(154,81,130,90,OUT,5)+sE(98,98,5,6,OUT)+sE(142,98,5,6,OUT),
+    serene: arc("M87 93 Q98 101 109 93")+arc("M131 93 Q142 101 153 93"),
+    glanceL: sE(94,94,5,7,OUT)+sE(138,94,5,7,OUT),
+    smug: arc("M87 91 Q98 98 109 91")+arc("M131 91 Q142 98 153 91")+sE(98,99,4,3,OUT)+sE(142,99,4,3,OUT)
+  };
+  var M = {
+    smile: arc("M108 111 Q120 122 132 111"),
+    small: arc("M112 112 Q120 119 128 112"),
+    smirk: arc("M109 114 Q124 118 134 107"),
+    flat: sL(108,114,132,114,OUT,5),
+    o: sE(120,115,5,7,OUT),
+    whistle: sE(127,114,5,6,"none",'stroke="'+OUT+'" stroke-width="4"'),
+    pout: sE(120,115,7,5,"#e56b6b",'stroke="'+OUT+'" stroke-width="2.5"'),
+    grin: sP("M105 109 Q120 130 135 109 Q120 117 105 109Z",OUT)+sE(120,119,7,4,"#ff8f9d"),
+    fang: sP("M105 109 Q120 130 135 109 Q120 117 105 109Z",OUT)+'<polygon points="112,111 119,111 115.5,120" fill="#fff"/>'
+  };
+  return s + (E[eyes]||E.normal) + (M[mouth]||M.smile);
+}
+function sFigure(o){
+  return (o.back||"") + sBody(o.body,o.trim) + sArms(o.arms||"down",o.body) +
+    sHead(o.hair,o.hairStyle||"cap") + sFace(o.eyes||"normal",o.mouth||"smile",o.blush) + (o.front||"");
+}
+function sLongHair(c){ return sP("M60 172 Q50 58 120 30 Q190 58 180 172 Q163 182 164 108 L76 108 Q77 182 60 172Z",c,'stroke="'+OUT+'" stroke-width="3" stroke-linejoin="round"'); }
+function sFlower(x,y){
+  var p = [[0,-14],[13,-5],[8,11],[-8,11],[-13,-5]].map(function(o){ return sC(x+o[0],y+o[1],11,"#ffffff",'stroke="'+OUT+'" stroke-width="2.5"'); }).join("");
+  return p + sC(x,y,8,"#ffc53d",'stroke="'+OUT+'" stroke-width="2.5"');
+}
+function sAbacus(x,y,w,h){
+  var s = sR(x,y,w,h,9,"#8a5a2b",'stroke="'+OUT+'" stroke-width="3"') + sR(x+7,y+7,w-14,h-14,5,"#fdf3dd");
+  var rods = 4, i, j;
+  for(i=0;i<rods;i++){
+    var rx = x + w*(i+0.5)/rods;
+    s += sL(rx,y+9,rx,y+h-9,"#c9a86a",3);
+    for(j=0;j<2;j++) s += sE(rx,y+17+j*11,8,6,j?"#e5484d":"#f2b544",'stroke="'+OUT+'" stroke-width="1.8"');
+    for(j=0;j<2;j++) s += sE(rx,y+h-15-j*11,8,6,j?"#f2b544":"#e5484d",'stroke="'+OUT+'" stroke-width="1.8"');
+  }
+  s += sL(x+7,y+h/2,x+w-7,y+h/2,"#8a5a2b",5);
+  return s;
+}
+var PERSONA_ART = [
+  /* 1 和平鸽:白鸽翅膀 + 橄榄枝 */
+  function(){ return sBg("#6db9d9") + sFigure({back:
+      sE(46,150,42,18,"#ffffff",'stroke="'+OUT+'" stroke-width="2.5" transform="rotate(-34 46 150)"') +
+      sE(194,150,42,18,"#ffffff",'stroke="'+OUT+'" stroke-width="2.5" transform="rotate(34 194 150)"') +
+      sP("M96 214 L120 238 L144 214 L132 206 L120 222 L108 206Z","#e8f3fb",'stroke="'+OUT+'" stroke-width="2.5" stroke-linejoin="round"'),
+    body:"#f7fbff",trim:"#6db9d9",hair:"#dbeafe",hairStyle:"none",eyes:"happy",mouth:"small",arms:"hold",
+    front: sP("M108 104 L132 104 L120 118Z","#f2994a",'stroke="'+OUT+'" stroke-width="2.5" stroke-linejoin="round"') +
+      sP("M120 190 Q150 168 178 172","none",'stroke="#4a9a5b" stroke-width="5" stroke-linecap="round"') +
+      sE(152,174,13,6,"#69c79b",'stroke="'+OUT+'" stroke-width="2" transform="rotate(-28 152 174)"') +
+      sE(168,166,13,6,"#69c79b",'stroke="'+OUT+'" stroke-width="2" transform="rotate(-48 168 166)"') +
+      sE(160,184,12,6,"#4a9a5b",'stroke="'+OUT+'" stroke-width="2" transform="rotate(18 160 184)"') +
+      sC(180,174,7,"#7a9a4a",'stroke="'+OUT+'" stroke-width="2"') + sSpark(44,80,8,"#bfe3f5") + sSpark(200,84,7,"#bfe3f5")}); },
+  /* 2 墙头草:头顶草芽随风倒 + 墙头 */
+  function(){ return sBg("#c9b458") + sFigure({back:
+      sR(18,196,204,34,4,"#b08968",'stroke="'+OUT+'" stroke-width="3"') +
+      sL(70,196,70,230,"rgba(43,33,56,.3)",3)+sL(120,196,120,230,"rgba(43,33,56,.3)",3)+sL(170,196,170,230,"rgba(43,33,56,.3)",3)+
+      sL(18,213,222,213,"rgba(43,33,56,.3)",3) +
+      sP("M24 78 Q58 66 88 78","none",'stroke="#d8cfe8" stroke-width="5" stroke-linecap="round" opacity=".8"') +
+      sP("M14 104 Q44 94 70 104","none",'stroke="#d8cfe8" stroke-width="5" stroke-linecap="round" opacity=".6"'),
+    body:"#b8a24a",trim:"#fff3d6",hair:"#7a9a4a",eyes:"glanceL",mouth:"whistle",arms:"up",
+    front: sP("M120 40 Q128 18 150 10","none",'stroke="#4a9a5b" stroke-width="6" stroke-linecap="round"') +
+      sE(158,10,16,7,"#69c79b",'stroke="'+OUT+'" stroke-width="2.5" transform="rotate(-24 158 10)"') +
+      sE(138,22,13,6,"#4a9a5b",'stroke="'+OUT+'" stroke-width="2.5" transform="rotate(-52 138 22)"') +
+      sP("M120 42 Q112 24 96 16","none",'stroke="#4a9a5b" stroke-width="5" stroke-linecap="round"') +
+      sE(90,14,13,6,"#69c79b",'stroke="'+OUT+'" stroke-width="2.5" transform="rotate(28 90 14)"')}); },
+  /* 3 白莲花:坐白莲花里 */
+  function(){ return sBg("#f0a6c0") + sFigure({back:sLongHair("#4a3350"),body:"#f7c3d9",trim:"#ffffff",hair:"#4a3350",eyes:"big",mouth:"small",arms:"pray",
+    front: sFlower(164,52) + sE(52,214,26,11,"#69c79b",'stroke="'+OUT+'" stroke-width="2.5" transform="rotate(-14 52 214)"') +
+      sE(188,214,26,11,"#69c79b",'stroke="'+OUT+'" stroke-width="2.5" transform="rotate(14 188 214)"') +
+      sPetal(72,202,-42,"#ffffff")+sPetal(168,202,42,"#ffffff")+sPetal(94,210,-20,"#fff0f6")+sPetal(146,210,20,"#fff0f6")+sPetal(120,212,0,"#ffffff")}); },
+  /* 4 乐子人:小丑鼻子 + 捧腹大笑 */
+  function(){ return sBg("#f2c94c") + sFigure({body:"#f2c94c",trim:"#ffffff",hair:"#e07b39",hairStyle:"spiky",eyes:"happy",mouth:"grin",arms:"hold",
+    front: '<polygon points="96,44 120,2 144,44" fill="#ff6b7a" stroke="'+OUT+'" stroke-width="3" stroke-linejoin="round"/>' +
+      sC(120,6,9,"#ffffff",'stroke="'+OUT+'" stroke-width="2.5"') + sC(120,30,6,"#ffffff") +
+      sC(120,102,13,"#e5484d",'stroke="'+OUT+'" stroke-width="3"') + sC(115,97,4,"#ffb3c2") +
+      sE(120,196,30,20,"#ffe9a8",'stroke="'+OUT+'" stroke-width="2.5"') +
+      sSpark(42,110,9,"#ffe9a8")+sSpark(200,104,10,"#ffe9a8")+sSpark(196,160,7,"#ff8f9d")+sSpark(44,164,7,"#6db9d9")}); },
+  /* 5 伪圣母:光环 + 精明表情 */
+  function(){ return sBg("#b79ced") + sFigure({back:
+      sE(54,152,44,20,"#ffffff",'stroke="'+OUT+'" stroke-width="2.5" opacity=".92" transform="rotate(-32 54 152)"') +
+      sE(186,152,44,20,"#ffffff",'stroke="'+OUT+'" stroke-width="2.5" opacity=".92" transform="rotate(32 186 152)"') +
+      sLongHair("#8a6a45"),
+    body:"#f7f0dc",trim:"#f2c94c",hair:"#8a6a45",eyes:"sly",mouth:"smirk",arms:"pray",
+    front: sE(120,20,35,10,"none",'stroke="#f2c94c" stroke-width="7"') +
+      sP("M98 146 L120 196 L142 146","none",'stroke="#f2c94c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"') +
+      sC(196,64,15,"#f2c94c",'stroke="'+OUT+'" stroke-width="3"')+sT(196,72,"¥",18,"#8a5a2b") +
+      sSpark(46,80,8,"#ffe9a8")}); },
+  /* 6 毒舌王:吐舌头 + 举小刀 */
+  function(){ return sBg("#69c79b") + sFigure({back:sSpikes(120,98,88,65,14,"#3f7a5a"),
+    body:"#4a9a6b",trim:"#eafff2",hair:"#2e4a3a",hairStyle:"spiky",eyes:"sly",mouth:"grin",arms:"raiseR",
+    front: sP("M112 118 Q112 146 124 148 Q136 146 132 116 Q122 124 112 118Z","#ff8f9d",'stroke="'+OUT+'" stroke-width="2.5" stroke-linejoin="round"') +
+      sL(122,124,123,142,"rgba(43,33,56,.3)",3) +
+      sL(196,112,210,88,"#8a5a2b",8) +
+      '<polygon points="210,90 234,44 240,88 218,102" fill="#d8e2ea" stroke="'+OUT+'" stroke-width="3" stroke-linejoin="round"/>' +
+      sSpark(40,120,8,"#bdf0d4")}); },
+  /* 7 黑莲花:坐黑莲花里,气场强 */
+  function(){ return sBg("#f2994a") + sFigure({back:sLongHair("#241428"),body:"#3b2440",trim:"#e84393",hair:"#241428",eyes:"sly",mouth:"smirk",arms:"hips",
+    front: sSpark(172,40,12,"#f2994a") + sC(120,182,10,"#e84393",'stroke="'+OUT+'" stroke-width="2.5"')+sSpark(120,182,5,"#ffd6ea") +
+      sE(52,214,26,11,"#3f5a3a",'stroke="'+OUT+'" stroke-width="2.5" transform="rotate(-14 52 214)"') +
+      sE(188,214,26,11,"#3f5a3a",'stroke="'+OUT+'" stroke-width="2.5" transform="rotate(14 188 214)"') +
+      sPetal(70,200,-44,"#241428")+sPetal(170,200,44,"#241428")+sPetal(93,209,-21,"#4a2a52")+sPetal(147,209,21,"#4a2a52")+sPetal(120,212,0,"#5b2a6e")}); },
+  /* 8 偏执狂:盯着靶心 */
+  function(){ return sBg("#a8b8c8") + sFigure({back:
+      sC(120,96,86,"#ffffff",'stroke="'+OUT+'" stroke-width="3" opacity=".9"') +
+      sC(120,96,64,"#e5484d",'opacity=".85"') + sC(120,96,42,"#ffffff",'opacity=".9"') +
+      sC(120,96,20,"#e5484d",'opacity=".9"'),
+    body:"#5b7186",trim:"#ffffff",hair:"#22222e",hairStyle:"slick",eyes:"big",mouth:"flat",blush:false,arms:"hold",
+    front: sC(98,94,17,"none",'stroke="#e5484d" stroke-width="4"')+sC(142,94,17,"none",'stroke="#e5484d" stroke-width="4"') +
+      sL(98,70,98,80,"#e5484d",4)+sL(98,108,98,118,"#e5484d",4)+sL(142,70,142,80,"#e5484d",4)+sL(142,108,142,118,"#e5484d",4) +
+      sR(96,176,48,34,6,"#ffffff",'stroke="'+OUT+'" stroke-width="2.5"')+sT(120,200,"执",22,"#e5484d")}); },
+  /* 9 绝命毒师:抱烧瓶 + 护目镜 */
+  function(){ return sBg("#e84393") + sFigure({body:"#f4efe8",trim:"#2a9d8f",hair:"#3a3a44",hairStyle:"none",eyes:"sly",mouth:"smirk",arms:"hold",
+    front: sP("M72 62 Q120 40 168 62","none",'stroke="#2a9d8f" stroke-width="9" stroke-linecap="round"') +
+      sC(98,58,17,"rgba(168,216,234,.75)",'stroke="'+OUT+'" stroke-width="3"') +
+      sC(142,58,17,"rgba(168,216,234,.75)",'stroke="'+OUT+'" stroke-width="3"') +
+      sP("M112 158 L128 158 L128 178 L152 216 Q154 226 142 226 L98 226 Q86 226 88 216 L112 178Z","rgba(168,216,234,.45)",'stroke="'+OUT+'" stroke-width="3" stroke-linejoin="round"') +
+      sP("M100 198 L140 198 L152 216 Q154 226 142 226 L98 226 Q86 226 88 216Z","#2a9d8f") +
+      sC(112,212,6,"#bdf0e4")+sC(128,206,4.5,"#bdf0e4")+sC(120,218,3.5,"#ffffff") +
+      sC(104,146,7,"rgba(183,156,237,.8)",'stroke="'+OUT+'" stroke-width="2"') +
+      sC(128,132,5,"rgba(183,156,237,.8)",'stroke="'+OUT+'" stroke-width="2"') +
+      sC(114,120,4,"rgba(232,67,147,.8)",'stroke="'+OUT+'" stroke-width="2"') +
+      sC(92,200,9.5,SKIN,'stroke="'+OUT+'" stroke-width="2.5"')+sC(148,200,9.5,SKIN,'stroke="'+OUT+'" stroke-width="2.5"')}); }
+];
+function personaSVG(idx){
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-hidden="true">' + PERSONA_ART[idx]() + "</svg>";
+}
+/* 首页形象群像:和平鸽 / 乐子人 / 白莲花 / 绝命毒师(居中) / 黑莲花 / 毒舌王 / 墙头草 */
+(function renderHeroChars(){
+  var box = document.getElementById("heroChars");
+  if(!box) return;
+  box.innerHTML = [0,3,2,8,6,5,1].map(function(idx,i){
+    return '<span class="hero-char hc'+i+'" aria-hidden="true">'+personaSVG(idx)+"</span>";
+  }).join("");
+})();
+
+/* ---------- 四种分类面板主题 ---------- */
+var CATEGORIES = [
+  {key:"pure", name:"纯良系", members:[0,3],
+   accent:"#35855f", accentSoft:"rgba(53,133,95,.16)", muted:"#5c7263", line:"rgba(36,53,42,.18)", panel:"#f0f6ea",
+   card:{bg:"#f4f8ef", bg2:"#e6f0dd", ink:"#24352a", muted:"#5c7263", faint:"#8aa08f",
+         accent:"#35855f", accentSoft:"rgba(53,133,95,.16)", line:"rgba(36,53,42,.2)", border:"rgba(53,133,95,.45)"}},
+  {key:"scheming", name:"心机系", members:[1,2,4],
+   accent:"#b79ced", accentSoft:"rgba(183,156,237,.18)", muted:"#b8a8d4", line:"rgba(196,181,253,.22)", panel:"#211739",
+   card:{bg:"#271c40", bg2:"#1a1228", ink:"#f4efe8", muted:"#b8a8d4", faint:"#8577a3",
+         accent:"#b79ced", accentSoft:"rgba(183,156,237,.18)", line:"rgba(196,181,253,.24)", border:"rgba(183,156,237,.5)"}},
+  {key:"bold", name:"张扬系", members:[6,8],
+   accent:"#ff7a59", accentSoft:"rgba(255,122,89,.18)", muted:"#d8b4a6", line:"rgba(255,160,122,.25)", panel:"#241419",
+   card:{bg:"#2a1712", bg2:"#1c1013", ink:"#fdf0e9", muted:"#d8b4a6", faint:"#a37f72",
+         accent:"#ff7a59", accentSoft:"rgba(255,122,89,.18)", line:"rgba(255,160,122,.27)", border:"rgba(255,122,89,.52)"}},
+  {key:"cold", name:"冷酷毒舌系", members:[5,7],
+   accent:"#a8c8d8", accentSoft:"rgba(168,200,216,.17)", muted:"#a9bcc6", line:"rgba(190,214,226,.22)", panel:"#1d262e",
+   card:{bg:"#212a32", bg2:"#171e25", ink:"#eef3f6", muted:"#a9bcc6", faint:"#758a96",
+         accent:"#a8c8d8", accentSoft:"rgba(168,200,216,.17)", line:"rgba(190,214,226,.24)", border:"rgba(168,200,216,.5)"}}
+];
+function categoryOf(idx){
+  for(var i=0;i<CATEGORIES.length;i++)
+    if(CATEGORIES[i].members.indexOf(idx) !== -1) return CATEGORIES[i];
+  return CATEGORIES[1];
+}
+
+var answers = new Array(QUESTIONS.length).fill(null);
+var cur = 0, timer = null, lastResult = null;
+var $ = function(id){ return document.getElementById(id); };
+var STORE_KEY = "eduren-progress-v2";
+var DONE_KEY = "eduren-done-v1";
+var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function saveProgress(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({answers:answers, cur:cur})); }catch(e){}
+}
+function clearProgress(){
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+}
+function loadProgress(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return null;
+    var data = JSON.parse(raw);
+    if(!data || !Array.isArray(data.answers) || data.answers.length !== QUESTIONS.length) return null;
+    var done = data.answers.filter(function(a){ return a !== null; }).length;
+    if(done === 0 || done === QUESTIONS.length) return null;
+    return data;
+  }catch(e){ return null; }
+}
+/* 每人限测一次:完整出结果后保存答案并锁定,之后只能回看结果 */
+function saveDone(){
+  try{ localStorage.setItem(DONE_KEY, JSON.stringify({answers:answers, completedAt:Date.now()})); }catch(e){}
+}
+function loadDone(){
+  try{
+    var raw = localStorage.getItem(DONE_KEY);
+    if(!raw) return null;
+    var data = JSON.parse(raw);
+    if(!data || !Array.isArray(data.answers) || data.answers.length !== QUESTIONS.length) return null;
+    var ok = data.answers.every(function(a){ return a===1||a===2||a===3||a===4||a===5; });
+    return ok ? data : null;
+  }catch(e){ return null; }
+}
+
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2400);
+}
+
+/* 首页状态:已测完则锁定答题入口,只给回看结果;未答完则提示恢复进度 */
+(function checkHomeState(){
+  var done = loadDone();
+  if(done){
+    clearProgress();
+    $("startBtn").style.display = "none";
+    $("lockedBox").classList.add("on");
+    $("viewResultBtn").addEventListener("click", function(){
+      answers = done.answers.slice();
+      showResult(true);
+    });
+    return;
+  }
+  var saved = loadProgress();
+  if(!saved) return;
+  var firstOpen = saved.answers.indexOf(null);
+  $("resumeAt").textContent = (firstOpen === -1 ? 36 : firstOpen + 1);
+  $("resumeBox").classList.add("on");
+  $("resumeBtn").addEventListener("click", function(){
+    answers = saved.answers.slice();
+    cur = Math.min(Math.max(saved.cur || 0, 0), 35);
+    if(answers[cur] !== null && firstOpen !== -1) cur = firstOpen;
+    renderQ(); show("quiz");
+  });
+  $("freshBtn").addEventListener("click", function(){
+    clearProgress();
+    $("resumeBox").classList.remove("on");
+    answers = new Array(QUESTIONS.length).fill(null);
+    cur = 0; renderQ(); show("quiz");
+  });
+})();
+
+function show(id){
+  ["home","quiz","result"].forEach(function(s){ $(s).classList.toggle("on", s===id); });
+  window.scrollTo(0,0);
+}
+
+function renderQ(){
+  var card = $("qCard");
+  card.classList.remove("swap");
+  void card.offsetWidth;
+  card.classList.add("swap");
+  var q = QUESTIONS[cur];
+  $("qNow").textContent = cur+1;
+  $("qNo").textContent = "QUESTION " + String(cur+1).padStart(2,"0") + " / 36";
+  $("qText").textContent = q.t;
+  $("progFill").style.width = ((cur)/36*100) + "%";
+  $("progBar").setAttribute("aria-valuenow", cur);
+  $("prevBtn").disabled = cur===0;
+  var box = $("opts"); box.innerHTML = "";
+  OPT_ORDER[cur % OPT_ORDER.length].forEach(function(v, i){
+    var b = document.createElement("button");
+    b.className = "opt" + (answers[cur]===v ? " sel" : "");
+    b.dataset.v = v;
+    b.setAttribute("role","radio");
+    b.setAttribute("aria-checked", answers[cur]===v ? "true" : "false");
+    b.innerHTML = '<span class="pip">'+"ABCDE"[i]+'</span><span>'+q.o[v-1]+'</span>';
+    b.addEventListener("click", function(){ pick(v); });
+    box.appendChild(b);
+  });
+}
+
+function pick(v){
+  if(loadDone()) return;
+  answers[cur] = v;
+  saveProgress();
+  var opts = $("opts").children;
+  for (var i=0;i<opts.length;i++){
+    var on = Number(opts[i].dataset.v)===v;
+    opts[i].classList.toggle("sel", on);
+    opts[i].setAttribute("aria-checked", on ? "true" : "false");
+  }
+  $("progFill").style.width = ((cur+1)/36*100) + "%";
+  clearTimeout(timer);
+  timer = setTimeout(function(){
+    if (cur < 35){ cur++; renderQ(); }
+    else if (answers.every(function(a){ return a!==null; })){ showResult(); }
+    else { cur = answers.indexOf(null); renderQ(); }
+  }, 280);
+}
+
+$("startBtn").addEventListener("click", function(){
+  if(loadDone()){ toast("你已经测过了，每人限测一次"); return; }
+  answers = new Array(QUESTIONS.length).fill(null);
+  cur = 0; clearProgress(); renderQ(); show("quiz");
+});
+$("prevBtn").addEventListener("click", function(){
+  clearTimeout(timer);
+  if (cur>0){ cur--; saveProgress(); renderQ(); }
+});
+$("friendBtn").addEventListener("click", function(){
+  copyText("我刚测了「恶毒人格测试」，36 道题测出你的恶毒浓度，看看你是和平鸽还是白莲花。轮到你了，测完把结果发我看看！",
+    "邀请文案已复制，发给朋友让他也测测");
+});
+$("copyBtn").addEventListener("click", function(){
+  if(!lastResult) return;
+  var r = lastResult;
+  copyText("我的恶毒浓度是 " + r.conc + "%，主人格是「" + r.cat.name + " · " + r.main.name + "」，副人格是「" +
+    r.subs[0].name + " × " + r.subs[1].name + "」。" + r.main.quote +
+    "最终评价：" + r.eval.verdict +
+    "你也来测测，看看你是和平鸽还是白莲花？",
+    "结果文案已复制，去炫耀吧");
+});
+$("saveBtn").addEventListener("click", function(){
+  if(lastResult) saveResultCard(lastResult);
+});
+
+function copyText(text, okMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); toast(okMsg); }
+    catch(e){ toast("复制没成功，长按结果页截图也行"); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+  } else fallback();
+}
+
+function refPercentile(score){
+  var z = (score - 45) / 18 / Math.SQRT2;
+  var t = 1 / (1 + 0.3275911 * Math.abs(z));
+  var y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-z*z);
+  var cdf = 0.5 * (1 + (z < 0 ? -y : y));
+  return Math.max(1, Math.min(99, Math.round(cdf * 100)));
+}
+function levelOf(s){
+  if (s<30) return {t:"低", k:"low"};
+  if (s<55) return {t:"中等", k:"mid"};
+  if (s<75) return {t:"偏高", k:"high"};
+  return {t:"高", k:"vhigh"};
+}
+
+/* ---------- 最终评价:毒舌总评一句 + 建议一句,随分数变化 ---------- */
+var DIM_EVAL = {
+  ego:{quip:{low:"很少只顾自己",mid:"先顾自己再顾别人",high:"自己的利益排第一位",vhigh:"全世界都得为你让路"},
+     adviceHigh:"建议：先顾自己没错，但偶尔让一次利，关系会比占便宜更值钱。",
+     adviceMid:"建议：照顾自己和照顾别人不冲突，分配好处时多看一眼身边人。"},
+  greed:{quip:{low:"物质欲佛系得很",mid:"想要的清单不算短",high:"想要的永远不够多",vhigh:"贪心的小算盘打得震天响"},
+     adviceHigh:"建议：给欲望设个「够了」的线，拥有感比追逐感更让人安心。",
+     adviceMid:"建议：想要更多很正常，别让比较偷走已经拥有的快乐。"},
+  mach:{quip:{low:"心眼子库存严重告急",mid:"小算盘偶尔上线营业",high:"心眼子批发业务做得风生水起",vhigh:"八百个心眼子还带自动续费"},
+     adviceHigh:"建议：算计留给对手和正事，对亲近的人把话说直一点，真心算得越清离得越远。",
+     adviceMid:"建议：留一手是智慧，处处留一手就累了，重要关系里偶尔先亮底牌试试。"},
+  moral:{quip:{low:"做错了就认，借口很少",mid:"偶尔也会给自己找台阶",high:"合理化借口信手拈来",vhigh:"锅和借口打包批发"},
+     adviceHigh:"建议：下次想找借口时先停一秒，认一次错，信任涨得比面子快。",
+     adviceMid:"建议：台阶可以下，但别把责任也一起下没了。"},
+  narc:{quip:{low:"存在感佛系得像开了隐身",mid:"偶尔也想当一回乐子人",high:"存在感雷达全天候在线",vhigh:"存在感直接溢出屏幕"},
+     adviceHigh:"建议：C 位尽管坐，但每周留一次不求夸夸的时刻，内心稳住的人才最迷人。",
+     adviceMid:"建议：想被看见不必藏，只是被忽略时先问问自己做得好不好，别把心情全交给别人盖章。"},
+  power:{quip:{low:"掌控欲佛系得很",mid:"偶尔也想说了算",high:"支配欲全天候在线",vhigh:"全场都得听你指挥"},
+     adviceHigh:"建议：不是所有事都需要你定规矩，给别人留点自由，关系会轻松很多。",
+     adviceMid:"建议：想说了算时先听听别人，掌控感和被信任感可以兼得。"},
+  psych:{quip:{low:"共情系统全天候在线",mid:"冷静得刚刚好",high:"情绪稳定得像莫得感情",vhigh:"冷静疏离气场全开"},
+     adviceHigh:"建议：开口前多停三秒想想对方的感受，冷静是气场，偶尔有温度才是魅力。",
+     adviceMid:"建议：心里在意就说一句「我懂」，成本不高，治愈力拉满。"},
+  sad:{quip:{low:"扎心技能尚未解锁",mid:"毒舌偶尔上线营业",high:"毒舌王稳定输出",vhigh:"一句话破防的功力已臻化境"},
+     adviceHigh:"建议：说话前先分清是好笑还是扎心，对方笑不出来时及时收刀，毒舌留给损友互怼。",
+     adviceMid:"建议：开玩笑前瞄一眼对方状态，状态差时把毒舌切换成暖心模式。"},
+  spite:{quip:{low:"损人不利己的事不干",mid:"偶尔也想扳回一局",high:"宁可自损也要对方难受",vhigh:"记仇小本本记得满满当当"},
+     adviceHigh:"建议：扳回一局的快感很短，放过对方也是放过自己。",
+     adviceMid:"建议：不爽就直说，别绕道报复，省时省力还不伤感情。"}
+};
+function concPhrase(c){
+  if(c<30) return "恶毒浓度低得像白开水，坏心眼基本查无此人";
+  if(c<55) return "恶毒浓度稳居中游，该有的小心思一点没落下";
+  if(c<75) return "恶毒浓度已经飘红，朋友跟你相处多少得留个心眼";
+  return "恶毒浓度直接拉满，走到哪儿都自带反派 BGM";
+}
+function buildEvaluation(main, conc, score){
+  var sorted = DIM_ORDER.slice().sort(function(a,b){ return score[b]-score[a]; });
+  var top = sorted[0];
+  var verdict = "鉴定完毕：「" + main.name + "」实锤——" + concPhrase(conc) + "，" +
+    DIM_EVAL[top].quip[levelOf(score[top]).k] + "。";
+  var advice;
+  if(score[top] < 30){
+    advice = "建议：保持真诚和共情，但给善良设个边界，和平鸽也要有边界，才不会被谁都薅一把羽毛。";
+  } else if(score[top] >= 55){
+    advice = DIM_EVAL[top].adviceHigh;
+  } else {
+    advice = DIM_EVAL[top].adviceMid;
+  }
+  return {verdict:verdict, advice:advice};
+}
+
+function showResult(fromSaved){
+  var raw = {};
+  DIM_ORDER.forEach(function(d){ raw[d] = 0; });
+  QUESTIONS.forEach(function(q,i){
+    var v = answers[i];
+    raw[q.d] += q.rev ? (6-v) : v;
+  });
+  var score = {};
+  DIM_ORDER.forEach(function(d){ score[d] = Math.round((raw[d]-4)/16*100); });
+  var vec = DIM_ORDER.map(function(d){ return score[d]; });
+  var pct = vec.map(refPercentile);
+  var conc = Math.round(vec.reduce(function(a,b){return a+b;},0)/9);
+
+  var ranked = PERSONAS.map(function(p, idx){
+    var dist = Math.sqrt(p.vec.reduce(function(s,v,i){ return s+(v-vec[i])*(v-vec[i]); },0));
+    var match = Math.max(5, Math.min(99, Math.round(100 - dist * 0.45)));
+    return {p:p, idx:idx, dist:dist, match:match};
+  }).sort(function(a,b){ return a.dist-b.dist; });
+  var main = ranked[0].p;
+
+  var cat = categoryOf(ranked[0].idx);
+  $("result").dataset.theme = cat.key;
+  $("rCat").textContent = cat.name + " · 主人格";
+  $("concVal").textContent = conc + "%";
+  $("rChar").innerHTML = personaSVG(ranked[0].idx);
+  $("rChar").setAttribute("aria-label", main.name + "的卡通形象");
+  $("rTitle").textContent = main.name;
+  $("rEng").textContent = main.en;
+  $("rQuote").textContent = main.quote;
+  $("sub1").innerHTML = '<em>×</em><span class="sub-char">' + personaSVG(ranked[1].idx) + "</span>" + ranked[1].p.name;
+  $("sub2").innerHTML = '<em>×</em><span class="sub-char">' + personaSVG(ranked[2].idx) + "</span>" + ranked[2].p.name;
+  var topDims = DIM_ORDER.slice().sort(function(a,b){ return score[b]-score[a]; });
+  var picked = topDims.slice(0,2);
+  if(score[topDims[2]] >= 55 || score[topDims[1]] - score[topDims[2]] <= 10) picked.push(topDims[2]);
+  var opening;
+  if(score[topDims[0]] < 30){
+    opening = "结合暗黑因子 D 的研究来看，你的九个维度整体都偏低，没有哪一面特别突出。";
+  } else {
+    opening = "结合暗黑因子 D 的研究来看，你的" +
+      picked.map(function(d){ return DIMS[d].name; }).join("、") + "相对突出——" +
+      picked.map(function(d){ return DIMS[d].meaning; }).join("；") + "。";
+  }
+  $("rInterp").textContent = opening + main.interp;
+  $("rTags").innerHTML = main.tags.map(function(t){ return "<span>" + t + "</span>"; }).join("");
+
+  var allSame = answers.every(function(a){ return a === answers[0]; });
+  $("validNote").classList.toggle("on", allSame);
+
+  var evaluation = buildEvaluation(main, conc, score);
+  $("evalVerdict").textContent = evaluation.verdict;
+  $("evalAdvice").textContent = evaluation.advice;
+
+  $("shareBars").innerHTML = ranked.map(function(r, i){
+    return '<div class="share-row' + (i===0 ? " top" : "") + '">' +
+      '<span class="share-name">' + r.p.name + "</span>" +
+      '<span class="share-track"><span class="share-fill" style="display:block;width:' + r.match + '%;background:' + r.p.color + '"></span></span>' +
+      '<span class="share-val">' + r.match + (i===0 ? '<span class="share-badge">主人格</span>' : "") + "</span></div>";
+  }).join("");
+  lastResult = { main:main, mainIdx:ranked[0].idx, cat:cat, subs:[ranked[1].p, ranked[2].p], conc:conc, score:score, vec:vec, pct:pct, eval:evaluation, shares:ranked };
+  if(!fromSaved) saveDone();
+  clearProgress();
+
+  drawRadar(vec, pct, conc, cat);
+  if(fromSaved) show("result");
+  else revealResult(ranked[0].idx, conc, cat);
+}
+
+function revealResult(mainIdx, conc, cat){
+  if(reducedMotion){ show("result"); return; }
+  var box = $("reveal");
+  box.dataset.theme = cat.key;
+  $("revealChar").innerHTML = personaSVG(mainIdx);
+  var num = $("revealConc");
+  num.textContent = "0%";
+  box.classList.add("on");
+  var start = null, dur = 1250;
+  function step(ts){
+    if(!start) start = ts;
+    var t = Math.min((ts - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - t, 3);
+    num.textContent = Math.round(conc * eased) + "%";
+    if(t < 1) requestAnimationFrame(step);
+    else setTimeout(function(){
+      box.classList.remove("on");
+      show("result");
+    }, 420);
+  }
+  requestAnimationFrame(step);
+}
+
+function drawRadar(vec, pct, conc, cat){
+  var cx=194, cy=143, R=100, N=9;
+  function pt(i, r){
+    var a = (-90 + i*40) * Math.PI/180;
+    return [cx + r*Math.cos(a), cy + r*Math.sin(a)];
+  }
+  function poly(vals, fill, stroke, w){
+    var pts = vals.map(function(v,i){
+      var p = pt(i, R*Math.max(v,2)/100);
+      return p[0].toFixed(1)+","+p[1].toFixed(1);
+    }).join(" ");
+    return '<polygon points="'+pts+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+  }
+  var svg = "";
+  [0.25,0.5,0.75,1].forEach(function(f){
+    var pts = [];
+    for(var i=0;i<N;i++){ var p=pt(i,R*f); pts.push(p[0].toFixed(1)+","+p[1].toFixed(1)); }
+    svg += '<polygon points="'+pts.join(" ")+'" fill="none" stroke="'+cat.line+'" stroke-width="1"/>';
+  });
+  for(var i=0;i<N;i++){
+    var p = pt(i,R);
+    svg += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="'+cat.line+'"/>';
+  }
+  svg += poly(pct, "rgba(110,168,254,.16)", "#6ea8fe", 2);
+  svg += poly(vec, cat.accentSoft, cat.accent, 2.2);
+  vec.forEach(function(v,i){
+    var p = pt(i, R*Math.max(v,2)/100);
+    svg += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.6" fill="'+cat.accent+'" stroke="'+cat.panel+'" stroke-width="1.4"/>';
+  });
+  DIM_ORDER.forEach(function(d,i){
+    var p = pt(i, R+13);
+    var cos = Math.cos((-90+i*40)*Math.PI/180), sin = Math.sin((-90+i*40)*Math.PI/180);
+    var anchor = cos > 0.35 ? "start" : (cos < -0.35 ? "end" : "middle");
+    var dy = sin > 0.6 ? 13 : (sin < -0.6 ? -3 : 4);
+    svg += '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+dy).toFixed(1)+'" text-anchor="'+anchor+
+      '" font-size="12.5" font-weight="700" fill="'+cat.muted+'">'+DIMS[d].short+
+      '<tspan fill="'+cat.accent+'"> '+vec[i]+'</tspan></text>';
+  });
+  svg += '<text x="'+cx+'" y="'+(cy+2)+'" text-anchor="middle" font-size="21" font-weight="800" fill="'+cat.accent+'">'+conc+'%</text>';
+  svg += '<text x="'+cx+'" y="'+(cy+19)+'" text-anchor="middle" font-size="10" fill="'+cat.muted+'">恶毒浓度</text>';
+  $("radar").innerHTML = svg;
+}
+/* ---------- 保存结果卡(canvas 竖版图) ---------- */
+function saveResultCard(r){
+  var img = new Image();
+  img.onload = function(){ drawCard(img); };
+  img.onerror = function(){ drawCard(null); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(personaSVG(r.mainIdx));
+  function drawCard(charImg){
+  var W = 1080;
+  var cv = document.createElement("canvas");
+  cv.width = W;
+  var ctx = cv.getContext("2d");
+  var FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  /* 卡高随最终评价行数收紧:雷达图下方只留页脚,不留分数列表的空位 */
+  ctx.font = "700 37px " + FONT;
+  var vLines = 1, vLine = "";
+  for(var vi=0; vi<r.eval.verdict.length; vi++){
+    if(ctx.measureText(vLine + r.eval.verdict[vi]).width > 860 && vLine){ vLines++; vLine = r.eval.verdict[vi]; }
+    else vLine += r.eval.verdict[vi];
+  }
+  var H = 1683 + vLines * 52 + 236;
+  cv.height = H;
+  var T = r.cat.card;
+  var INK = T.ink, MUTED = T.muted, FAINT = T.faint,
+      ACCENT = T.accent, LINE = T.line;
+
+  function rr(x,y,w,h,rad){
+    ctx.beginPath();
+    ctx.moveTo(x+rad,y);
+    ctx.arcTo(x+w,y,x+w,y+h,rad); ctx.arcTo(x+w,y+h,x,y+h,rad);
+    ctx.arcTo(x,y+h,x,y,rad); ctx.arcTo(x,y,x+w,y,rad);
+    ctx.closePath();
+  }
+  function wrap(text, x, y, maxW, lineH){
+    var line = "", lines = [];
+    for(var i=0;i<text.length;i++){
+      if(ctx.measureText(line + text[i]).width > maxW && line){ lines.push(line); line = text[i]; }
+      else line += text[i];
+    }
+    if(line) lines.push(line);
+    lines.forEach(function(l, i){ ctx.fillText(l, x, y + i*lineH); });
+    return y + lines.length*lineH;
+  }
+  function hline(y){
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(90, y); ctx.lineTo(W-90, y); ctx.stroke();
+  }
+
+  var grad = ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0, T.bg); grad.addColorStop(1, T.bg2);
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+  /* 面板装饰:四系各一种细微纹理 */
+  if(r.cat.key === "pure"){
+    ctx.fillStyle = "rgba(53,133,95,.15)";
+    for(var dx=70; dx<W-40; dx+=54) for(var dy=70; dy<H-40; dy+=54){
+      ctx.beginPath(); ctx.arc(dx,dy,3,0,Math.PI*2); ctx.fill();
+    }
+  } else if(r.cat.key === "scheming"){
+    ctx.fillStyle = "rgba(183,156,237,.13)";
+    for(var dx2=80; dx2<W-40; dx2+=68) for(var dy2=80; dy2<H-40; dy2+=68){
+      ctx.save(); ctx.translate(dx2,dy2); ctx.rotate(Math.PI/4);
+      ctx.fillRect(-4,-4,8,8); ctx.restore();
+    }
+  } else if(r.cat.key === "bold"){
+    var strip = ctx.createLinearGradient(0,0,W,0);
+    strip.addColorStop(0,"#ff7a59"); strip.addColorStop(1,"#ffb35c");
+    ctx.fillStyle = strip; ctx.fillRect(0,0,W,14);
+    ctx.strokeStyle = "rgba(255,122,89,.16)"; ctx.lineWidth = 10;
+    for(var bx=-200; bx<W; bx+=90){
+      ctx.beginPath(); ctx.moveTo(bx,0); ctx.lineTo(bx+180,180); ctx.stroke();
+    }
+  } else if(r.cat.key === "cold"){
+    ctx.strokeStyle = "rgba(168,200,216,.08)"; ctx.lineWidth = 1.5;
+    for(var gx=60; gx<W; gx+=60){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
+    for(var gy=60; gy<H; gy+=60){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
+  }
+  ctx.strokeStyle = T.border; ctx.lineWidth = 2.5;
+  rr(34,34,W-68,H-68,38); ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = FAINT;
+  ctx.font = "600 30px " + FONT;
+  ctx.fillText("恶 毒 人 格 大 鉴 定", W/2, 92);
+
+  ctx.fillStyle = MUTED; ctx.font = "600 30px " + FONT;
+  ctx.fillText("恶 毒 浓 度", W/2, 168);
+  ctx.fillStyle = ACCENT; ctx.font = "800 104px " + FONT;
+  ctx.fillText(r.conc + "%", W/2, 282);
+
+  if(charImg){
+    ctx.drawImage(charImg, W/2 - 180, 296, 360, 360);
+  } else {
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(W/2, 465, 68, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = INK; ctx.font = "700 62px " + FONT;
+    ctx.fillText(r.main.glyph, W/2, 487);
+  }
+
+  ctx.fillStyle = ACCENT; ctx.font = "700 32px " + FONT;
+  ctx.fillText(r.cat.name.split("").join(" "), W/2, 706);
+  ctx.fillStyle = INK; ctx.font = "800 92px " + FONT;
+  ctx.fillText(r.main.name, W/2, 788);
+  ctx.fillStyle = MUTED; ctx.font = "600 37px " + FONT;
+  ctx.fillText("副人格  " + r.subs[0].name + " × " + r.subs[1].name, W/2, 850);
+
+  var evalY = 930;
+  hline(evalY - 44);
+  ctx.fillStyle = ACCENT; ctx.font = "700 30px " + FONT;
+  ctx.fillText("最 终 评 价", W/2, evalY + 6);
+  ctx.fillStyle = INK; ctx.font = "700 37px " + FONT;
+  var afterVerdict = wrap(r.eval.verdict, W/2, evalY + 66, 860, 52);
+
+  var panelY = afterVerdict + 30;
+  hline(panelY);
+
+  /* 九维双层雷达:强调色=你的分数,蓝色=参考排名 */
+  ctx.font = "600 29px " + FONT;
+  ctx.fillStyle = T.accentSoft; rr(W/2-238, panelY+34, 44, 24, 5); ctx.fill();
+  ctx.strokeStyle = ACCENT; ctx.lineWidth = 3; rr(W/2-238, panelY+34, 44, 24, 5); ctx.stroke();
+  ctx.fillStyle = MUTED; ctx.textAlign = "left";
+  ctx.fillText("你的分数", W/2-182, panelY+56);
+  ctx.fillStyle = "rgba(110,168,254,.18)"; rr(W/2+28, panelY+34, 44, 24, 5); ctx.fill();
+  ctx.strokeStyle = "#6ea8fe"; rr(W/2+28, panelY+34, 44, 24, 5); ctx.stroke();
+  ctx.fillStyle = MUTED;
+  ctx.fillText("参考排名", W/2+84, panelY+56);
+
+  var cx = W/2, cy = panelY + 330, R = 178;
+  function pt(i, rad){
+    var a = (-90 + i*40) * Math.PI/180;
+    return [cx + rad*Math.cos(a), cy + rad*Math.sin(a)];
+  }
+  function polyPath(vals){
+    ctx.beginPath();
+    vals.forEach(function(v,i){
+      var p = pt(i, R*Math.max(v,2)/100);
+      if(i===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]);
+    });
+    ctx.closePath();
+  }
+  [0.25,0.5,0.75,1].forEach(function(f){
+    ctx.beginPath();
+    for(var i=0;i<9;i++){
+      var p = pt(i, R*f);
+      if(i===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.stroke();
+  });
+  for(var si=0; si<9; si++){
+    var sp = pt(si, R);
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(sp[0],sp[1]);
+    ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.stroke();
+  }
+  polyPath(r.pct);
+  ctx.fillStyle = "rgba(110,168,254,.16)"; ctx.fill();
+  ctx.strokeStyle = "#6ea8fe"; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.stroke();
+  polyPath(r.vec);
+  ctx.fillStyle = T.accentSoft; ctx.fill();
+  ctx.strokeStyle = ACCENT; ctx.lineWidth = 4.5; ctx.stroke();
+  ctx.font = "700 29px " + FONT;
+  DIM_ORDER.forEach(function(d,i){
+    var p = pt(i, R*Math.max(r.vec[i],2)/100);
+    ctx.beginPath(); ctx.arc(p[0],p[1],8,0,Math.PI*2);
+    ctx.fillStyle = ACCENT; ctx.fill();
+    ctx.strokeStyle = T.bg; ctx.lineWidth = 3; ctx.stroke();
+    var lp = pt(i, R+34);
+    var cos = Math.cos((-90+i*40)*Math.PI/180), sin = Math.sin((-90+i*40)*Math.PI/180);
+    var ly = lp[1] + (sin > 0.6 ? 32 : (sin < -0.6 ? -8 : 10));
+    var label = DIMS[d].short, scoreText = " " + r.vec[i];
+    var wName = ctx.measureText(label).width;
+    var wTotal = wName + ctx.measureText(scoreText).width;
+    var startX = cos > 0.35 ? lp[0] : (cos < -0.35 ? lp[0] - wTotal : lp[0] - wTotal/2);
+    ctx.textAlign = "left";
+    ctx.fillStyle = MUTED;
+    ctx.fillText(label, startX, ly);
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(scoreText, startX + wName, ly);
+  });
+  ctx.textAlign = "center";
+  ctx.fillStyle = ACCENT; ctx.font = "800 52px " + FONT;
+  ctx.fillText(r.conc + "%", cx, cy + 6);
+  ctx.fillStyle = MUTED; ctx.font = "600 25px " + FONT;
+  ctx.fillText("恶毒浓度", cx, cy + 44);
+
+  /* 九型占比 TOP3 */
+  var shareY = panelY + 592;
+  hline(shareY - 34);
+  ctx.textAlign = "center";
+  ctx.fillStyle = ACCENT; ctx.font = "700 30px " + FONT;
+  ctx.fillText("九 型 人 格 占 比 · TOP 3", W/2, shareY + 8);
+  (r.shares || []).slice(0,3).forEach(function(sh, i){
+    var y = shareY + 52 + i * 52;
+    ctx.textAlign = "right";
+    ctx.fillStyle = i===0 ? INK : MUTED;
+    ctx.font = (i===0 ? "800" : "600") + " 31px " + FONT;
+    ctx.fillText(sh.p.name, 268, y + 11);
+    ctx.fillStyle = T.accentSoft; rr(292, y - 16, 520, 32, 8); ctx.fill();
+    ctx.fillStyle = sh.p.color; rr(292, y - 16, Math.max(24, 520 * sh.match / 100), 32, 8); ctx.fill();
+    if(i===0){ ctx.strokeStyle = ACCENT; ctx.lineWidth = 3; rr(292, y - 16, 520, 32, 8); ctx.stroke(); }
+    ctx.textAlign = "left";
+    ctx.fillStyle = i===0 ? ACCENT : MUTED;
+    ctx.font = "800 32px " + FONT;
+    ctx.fillText(String(sh.match), 836, y + 11);
+  });
+  ctx.textAlign = "center";
+  ctx.fillStyle = FAINT; ctx.font = "500 27px " + FONT;
+  ctx.fillText("基于暗黑因子 D · 娱乐性自我探索，非临床诊断", W/2, H - 48);
+
+  function done(url){
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "恶毒人格测试-" + r.main.name + ".png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast("结果卡已保存，快去发朋友圈");
+  }
+  if(cv.toBlob){
+    cv.toBlob(function(blob){
+      if(blob) done(URL.createObjectURL(blob));
+      else done(cv.toDataURL("image/png"));
+    }, "image/png");
+  } else done(cv.toDataURL("image/png"));
+  }
+}
+</script>
+</body>
+</html>
